@@ -1,0 +1,1209 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="MainProcess" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_PathUserSga" Type="InArgument(x:String)" />
+    <x:Property Name="in_ListCod" Type="InArgument(s:String[])" />
+    <x:Property Name="in_localWorkSheet" Type="InArgument(x:String)" />
+    <x:Property Name="Out_PeriodoMesAtual" Type="OutArgument(x:String)" />
+    <x:Property Name="Out_PeriodoMesAnterior" Type="OutArgument(x:String)" />
+    <x:Property Name="Out_PeriodoAnoAtual" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1263,3944.0000000000005</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>MainProcess_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities.Business</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>DocumentFormat.OpenXml.Drawing.Charts</x:String>
+      <x:String>DocumentFormat.OpenXml</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>System.Numerics</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>DocumentFormat.OpenXml</AssemblyReference>
+      <AssemblyReference>netstandard</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="MainProcess" sap:VirtualizedContainerService.HintSize="1530,1542" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Int32" Name="loopIndex" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Flowchart sap:VirtualizedContainerService.HintSize="1547,786.04" sap2010:WorkflowViewState.IdRef="Flowchart_1">
+      <Flowchart.Variables>
+        <Variable x:TypeArguments="x:String" Name="varEndDateAtual" />
+        <Variable x:TypeArguments="x:String" Name="varStartDateAtual" />
+        <Variable x:TypeArguments="x:String" Name="varStartDateAnterior" />
+        <Variable x:TypeArguments="x:String" Name="varEndDateAnterior" />
+        <Variable x:TypeArguments="s:DateTime" Default="[Today()]" Name="__Hoje" />
+        <Variable x:TypeArguments="x:String" Name="varAnoMesAtual" />
+        <Variable x:TypeArguments="x:String" Name="varAnoMesAnterior" />
+        <Variable x:TypeArguments="x:String" Name="varEndDateAno" />
+        <Variable x:TypeArguments="x:String" Name="varStartDateAno" />
+        <Variable x:TypeArguments="x:String" Name="varAnoMesAno" />
+      </Flowchart.Variables>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <av:Point x:Key="ShapeLocation">145,25</av:Point>
+          <av:Size x:Key="ShapeSize">50,50</av:Size>
+          <x:Double x:Key="Height">858.6277186297149</x:Double>
+          <av:PointCollection x:Key="ConnectorLocation">170,75 170,105 175,105 175,138.5</av:PointCollection>
+          <x:Double x:Key="Width">1177</x:Double>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Flowchart.StartNode>
+        <x:Reference>__ReferenceID5</x:Reference>
+      </Flowchart.StartNode>
+      <FlowStep x:Name="__ReferenceID2" sap2010:WorkflowViewState.IdRef="FlowStep_3">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <av:Point x:Key="ShapeLocation">120,322.5</av:Point>
+            <av:Size x:Key="ShapeSize">110,70</av:Size>
+            <av:PointCollection x:Key="ConnectorLocation">175,392.5 175,566.5</av:PointCollection>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <Sequence sap2010:Annotation.AnnotationText="CONFIGURE OS PARAMETROS QUE PRECISA (CASO PRECISE DE VARIAVEIS OU MUDAR ALGO CONTATE ERICK )" DisplayName="Parameters" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_12">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsAnnotationDocked">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:KillProcess ContinueOnError="{x:Null}" Process="{x:Null}" AppliesTo="OnlyCurrentUser" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="1056,165" sap2010:WorkflowViewState.IdRef="KillProcess_1" ProcessName="EXCEL.EXE" />
+          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Parâmetros para o Relatório" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="1056,1960" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" OpenMode="Never" ScopeGuid="f7b5d401-e83c-45ac-9ab6-173fdebbcc06" Version="V2">
+            <uix:NApplicationCard.Body>
+              <ActivityAction x:TypeArguments="x:Object">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="528,1637" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NCheckState DelayBefore="0.3" DisplayName="Show Parameters" EnableIfNotExists="False" sap:VirtualizedContainerService.HintSize="494,1575" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="f7b5d401-e83c-45ac-9ab6-173fdebbcc06" Timeout="5" Version="V3">
+                    <uix:NCheckState.IfExists>
+                      <Sequence DisplayName="Destino aparece" sap:VirtualizedContainerService.HintSize="450,1333" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DelayAfter="0.3" DelayBefore="0.3" DisplayName="varStarDate" EmptyFieldMode="None" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,250" sap2010:WorkflowViewState.IdRef="NTypeInto_1" ScopeIdentifier="f7b5d401-e83c-45ac-9ab6-173fdebbcc06" Text="[varStartDateAtual]" Version="V3">
+                          <uix:NTypeInto.Target>
+                            <uix:TargetAnchorable CVScreenId="a0b54a5d-eaed-439c-b62b-e065bfcc4a83" DesignTimeRectangle="74, 39, 87, 22" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;wnd cls='TGroupBox' title='Filtro' /&gt;&lt;wnd cls='TDateEdit' idx='2' /&gt;" Guid="b40c568c-2356-4e9f-96f5-f2087ddccd6a" InformativeScreenshot="fd9274d1c3b6941dbf8bc9030a3e59a1.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfRpes1' title='Relatório de Pesagens' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                          </uix:NTypeInto.Target>
+                        </uix:NTypeInto>
+                        <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DisplayName="Next Parameter" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,211" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_1" ScopeIdentifier="f7b5d401-e83c-45ac-9ab6-173fdebbcc06" Shortcuts="[d(hk)][k(Tab)][u(hk)]" Version="V3" />
+                        <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DelayAfter="0.3" DelayBefore="0.3" DisplayName="varEndDate" EmptyFieldMode="None" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,250" sap2010:WorkflowViewState.IdRef="NTypeInto_2" ScopeIdentifier="f7b5d401-e83c-45ac-9ab6-173fdebbcc06" Text="[varEndDateAtual]" Version="V3">
+                          <uix:NTypeInto.Target>
+                            <uix:TargetAnchorable CVScreenId="a0b54a5d-eaed-439c-b62b-e065bfcc4a83" DesignTimeRectangle="231, 39, 87, 22" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;wnd cls='TGroupBox' title='Filtro' /&gt;&lt;wnd cls='TDateEdit' /&gt;" Guid="de5c9b4b-a1ee-4b67-8fdf-a38d35dc6cc7" InformativeScreenshot="01a3f8ec8b82657cbbfc84707e451adb.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfRpes1' title='Relatório de Pesagens' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                          </uix:NTypeInto.Target>
+                        </uix:NTypeInto>
+                        <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Média'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,189" sap2010:WorkflowViewState.IdRef="NClick_30" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="f7b5d401-e83c-45ac-9ab6-173fdebbcc06" Version="V4">
+                          <uix:NClick.Target>
+                            <uix:TargetAnchorable CVScreenId="a0b54a5d-eaed-439c-b62b-e065bfcc4a83" DesignTimeRectangle="188, 267, 51, 17" DesignTimeScaleFactor="1" ElementType="CheckBox" FullSelectorArgument="&lt;wnd cls='TGroupBox' title='Filtro' /&gt;&lt;wnd cls='TGroupBox' title='Tipo' /&gt;&lt;wnd cls='TCheckBox' title='Média' /&gt;" Guid="86a44969-a689-4523-bbb7-70c22dc470f4" InformativeScreenshot="3f92eb4ee2e2a3a929531930be543137.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfRpes1' title='Relatório de Pesagens' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                          </uix:NClick.Target>
+                        </uix:NClick>
+                        <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Placa'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,189" sap2010:WorkflowViewState.IdRef="NClick_31" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="f7b5d401-e83c-45ac-9ab6-173fdebbcc06" Version="V4">
+                          <uix:NClick.Target>
+                            <uix:TargetAnchorable CVScreenId="a0b54a5d-eaed-439c-b62b-e065bfcc4a83" DesignTimeRectangle="13, 408, 84, 20" DesignTimeScaleFactor="1" ElementType="RadioButton" FullSelectorArgument="&lt;wnd cls='TRadioGroup' title='Classificação' /&gt;&lt;wnd cls='TGroupButton' title='Placa' /&gt;" Guid="8ec34e39-130b-4910-b600-f1c6cb5da08c" InformativeScreenshot="160e916b1719e67bfe187b92245329bf.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfRpes1' title='Relatório de Pesagens' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                          </uix:NClick.Target>
+                        </uix:NClick>
+                        <uix:NClick ActivateBefore="True" ClickType="Double" CursorMotionType="Smooth" DelayAfter="0.3" DelayBefore="0.3" DisplayName="Click 'Emite [F10]'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,182" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="f7b5d401-e83c-45ac-9ab6-173fdebbcc06" Version="V3">
+                          <uix:NClick.Target>
+                            <uix:TargetAnchorable CVScreenId="a0b54a5d-eaed-439c-b62b-e065bfcc4a83" DesignTimeRectangle="509, 31, 88, 25" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd cls='TBitBtn' title=' Emite [F10]' /&gt;" Guid="9e973a42-f665-48e3-8de5-e4eec2dbf0dc" InformativeScreenshot="0da79dfdb43cb37fa519f9b93779589f.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfRpes1' title='Relatório de Pesagens' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                          </uix:NClick.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </uix:NClick>
+                      </Sequence>
+                    </uix:NCheckState.IfExists>
+                    <uix:NCheckState.IfNotExists>
+                      <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="450,106" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Sequence>
+                    </uix:NCheckState.IfNotExists>
+                    <uix:NCheckState.Target>
+                      <uix:TargetAnchorable DesignTimeRectangle="3, 26, 597, 437" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;ctrl name='Relatório de Pesagens' role='client' /&gt;" Guid="8968e3f6-64d7-420f-b5c6-89211681e4d3" InformativeScreenshot="f373e613b874344bd5ee494b544cec5a.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfRpes1' title='Relatório de Pesagens' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                    </uix:NCheckState.Target>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </uix:NCheckState>
+                </Sequence>
+              </ActivityAction>
+            </uix:NApplicationCard.Body>
+            <uix:NApplicationCard.TargetApp>
+              <uix:TargetApp Area="96, 86, 603, 466" FilePath="[in_pathusersga]" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJ3SURBVFhHY/j//z/DjV/sunf+cW0G4i93/nP9pykG2QG0C2QnyG6G67/YdYACn7EqpiUG2gmymwHI2IJVAT0w0G6QA2gf7Lgw0G4GrBIU4KvfeP4nZOj8d3Ay+d8+QxGrGmRMdQesOSr+39zcHIytbUyxqkHGVHfA8Wf8/23tTMEOiE7WxaoGGVPdASB87KnA/9VHxP9f+cqDVR4Z43XAmTd8/9edEIPjvTeFsKqD4fPveVHU77wqjFUdMsbrgIU7pODxCcLuXkb/b/7BrhaEm6cooahPyNTGqg4Zk+QAEF4DDFpsakEO8/A2QlFLNQc4uxn/dwP6HsTOq9LAqhYU5yB5R2cTsHqqO6CiVRXMtrE1/X/xIy+G2twKDbB8UZ36fydXE+o6wMnFBCV/z1gjg6Lu/AdecJ4HyS3fL/Hfzh7CpqoDbvziBgcviB+ViJq/p66UBYvbO5r8v/aD+7+VtRl1HQCyGMQvbVID80H44D1BuLrwWD2wWCEw+G//4/pvYUEjB6wH5m2YA9qmQ8p5kENgYqBougXMDTRzAMhwWFbzCzYAi3XOVgDzYWUETR0Awo0TEYXN3ltC/4Mj9cHs5slKYHmaO2Af0FKYAwpq1CFsC/P/h+5D0gTNHQDCoTGQRAfDMSk6cDm6OGDSUjkUB8zZJA2Xo4sDQLWkpSXEEnsHU5Rql6oOOPuW7/+GU2L/N58VxZDbfkkELLf7OmaVu/G0KE45dIzXATd+c4NrP1ADA5s8NTBeB8zeIA0OSlATi1aOwOuA7jmQQgaEQaUcNjWUYrwO2HhGFNy8BjWzr37nxqqGUjwIOiYD3TUb8M7pwHbP/zMAAO3Dw0Zu5GCKAAAAAElFTkSuQmCC" InformativeScreenshot="ccf4386ed49890327089847a39411da2.png" Selector="&lt;wnd app='sga.exe' cls='TfRpes1' title='Relatório de Pesagens' /&gt;" />
+            </uix:NApplicationCard.TargetApp>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </uix:NApplicationCard>
+          <Sequence DisplayName="Emitir em Excel" sap:VirtualizedContainerService.HintSize="1056,2003" sap2010:WorkflowViewState.IdRef="Sequence_8">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Seleção de Empresa e Filial" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="1022,1058" sap2010:WorkflowViewState.IdRef="NApplicationCard_15" IsDisplayNameAuto="True" OpenMode="Never" ScopeGuid="1e253cb6-9c3d-44da-bf30-ae814753f589" Version="V2">
+              <uix:NApplicationCard.Body>
+                <ActivityAction x:TypeArguments="x:Object">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="528,759" sap2010:WorkflowViewState.IdRef="Sequence_74">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NCheckState DisplayName="Check App State 'Seleção de Empresa e Fi…'" EnableIfNotExists="False" sap:VirtualizedContainerService.HintSize="494,697" sap2010:WorkflowViewState.IdRef="NCheckState_19" ScopeIdentifier="1e253cb6-9c3d-44da-bf30-ae814753f589" Version="V4">
+                      <uix:NCheckState.IfExists>
+                        <Sequence DisplayName="Destino aparece" sap:VirtualizedContainerService.HintSize="450,455" sap2010:WorkflowViewState.IdRef="Sequence_75">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DisplayName="Keyboard Shortcuts" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,211" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_35" Shortcuts="[d(hk)][k(Down)][u(hk)][d(hk)][k(tab)][u(hk)]" Version="V4" />
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Confirma'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,182" sap2010:WorkflowViewState.IdRef="NClick_33" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="1e253cb6-9c3d-44da-bf30-ae814753f589" Version="V4">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable CVScreenId="3f8bf3d0-3a58-47be-acaf-da57fcdeb80d" DesignTimeRectangle="499, 151, 75, 25" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd cls='TBitBtn' title='Confirma' /&gt;" Guid="e38467bc-aeb8-4f63-95c0-5b0421073448" InformativeScreenshot="e634301a81e160b6c45869141547c9c2.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfEmpFilOp' title='Seleção de Empresa e Filial' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                        </Sequence>
+                      </uix:NCheckState.IfExists>
+                      <uix:NCheckState.IfNotExists>
+                        <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="450,91" sap2010:WorkflowViewState.IdRef="Sequence_76">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </Sequence>
+                      </uix:NCheckState.IfNotExists>
+                      <uix:NCheckState.Target>
+                        <uix:TargetAnchorable DesignTimeRectangle="3, 26, 576, 182" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;ctrl name='Seleção de Empresa e Filial' role='client' /&gt;" Guid="a60882a0-e4b3-456e-89de-b3d8333e657f" InformativeScreenshot="fcc2a55aad83ba60b1fbfb669115a1f8.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfEmpFilOp' title='Seleção de Empresa e Filial' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                      </uix:NCheckState.Target>
+                    </uix:NCheckState>
+                  </Sequence>
+                </ActivityAction>
+              </uix:NApplicationCard.Body>
+              <uix:NApplicationCard.TargetApp>
+                <uix:TargetApp Area="669, 434, 582, 211" FilePath="[in_pathusersga]" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJ3SURBVFhHY/j//z/DjV/sunf+cW0G4i93/nP9pykG2QG0C2QnyG6G67/YdYACn7EqpiUG2gmymwHI2IJVAT0w0G6QA2gf7Lgw0G4GrBIU4KvfeP4nZOj8d3Ay+d8+QxGrGmRMdQesOSr+39zcHIytbUyxqkHGVHfA8Wf8/23tTMEOiE7WxaoGGVPdASB87KnA/9VHxP9f+cqDVR4Z43XAmTd8/9edEIPjvTeFsKqD4fPveVHU77wqjFUdMsbrgIU7pODxCcLuXkb/b/7BrhaEm6cooahPyNTGqg4Zk+QAEF4DDFpsakEO8/A2QlFLNQc4uxn/dwP6HsTOq9LAqhYU5yB5R2cTsHqqO6CiVRXMtrE1/X/xIy+G2twKDbB8UZ36fydXE+o6wMnFBCV/z1gjg6Lu/AdecJ4HyS3fL/Hfzh7CpqoDbvziBgcviB+ViJq/p66UBYvbO5r8v/aD+7+VtRl1HQCyGMQvbVID80H44D1BuLrwWD2wWCEw+G//4/pvYUEjB6wH5m2YA9qmQ8p5kENgYqBougXMDTRzAMhwWFbzCzYAi3XOVgDzYWUETR0Awo0TEYXN3ltC/4Mj9cHs5slKYHmaO2Af0FKYAwpq1CFsC/P/h+5D0gTNHQDCoTGQRAfDMSk6cDm6OGDSUjkUB8zZJA2Xo4sDQLWkpSXEEnsHU5Rql6oOOPuW7/+GU2L/N58VxZDbfkkELLf7OmaVu/G0KE45dIzXATd+c4NrP1ADA5s8NTBeB8zeIA0OSlATi1aOwOuA7jmQQgaEQaUcNjWUYrwO2HhGFNy8BjWzr37nxqqGUjwIOiYD3TUb8M7pwHbP/zMAAO3Dw0Zu5GCKAAAAAElFTkSuQmCC" InformativeScreenshot="2105123d7e52f8d522dffa391c348651.png" Selector="&lt;wnd app='sga.exe' cls='TfEmpFilOp' title='Seleção de Empresa e Filial' /&gt;" Version="V2" />
+              </uix:NApplicationCard.TargetApp>
+            </uix:NApplicationCard>
+            <uix:NApplicationCard AttachMode="ByInstance" CloseMode="IfOpenedByAppBrowser" DisplayName="Use Application: Emissão de Relatório" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="1022,862" sap2010:WorkflowViewState.IdRef="NApplicationCard_7" OpenMode="Never" ScopeGuid="349fd5bb-4d1e-474c-8d83-88ee998ef58d" Version="V2">
+              <uix:NApplicationCard.Body>
+                <ActivityAction x:TypeArguments="x:Object">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="988,548" sap2010:WorkflowViewState.IdRef="Sequence_46">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NCheckState DelayBefore="0.3" DisplayName="Check App State 'Emissão de Relatório'" sap:VirtualizedContainerService.HintSize="954,486" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="349fd5bb-4d1e-474c-8d83-88ee998ef58d" Version="V3">
+                      <uix:NCheckState.IfExists>
+                        <Sequence DisplayName="Destino aparece" sap:VirtualizedContainerService.HintSize="450,244" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" CursorMotionType="Smooth" DelayAfter="0.3" DelayBefore="0.3" DisplayName="Click '&amp;Excel'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,182" sap2010:WorkflowViewState.IdRef="NClick_2" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="349fd5bb-4d1e-474c-8d83-88ee998ef58d" Version="V3">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable CVScreenId="8e828955-64a1-412c-8d76-f73d686cbde5" DesignTimeRectangle="258, 167, 84, 25" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd aaname='Excel' cls='TBitBtn' title='&amp;amp;Excel' /&gt;" Guid="ac777ade-6256-49a5-89cf-6477f92c5ad6" InformativeScreenshot="0dac0c17d842b14767f7eede6de2f376.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfCrel' title='Emissão de Relatório' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                        </Sequence>
+                      </uix:NCheckState.IfExists>
+                      <uix:NCheckState.IfNotExists>
+                        <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="450,172" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="416,110" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[&quot;Erro&quot;]" />
+                        </Sequence>
+                      </uix:NCheckState.IfNotExists>
+                      <uix:NCheckState.Target>
+                        <uix:TargetAnchorable DesignTimeRectangle="3, 26, 345, 309" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;ctrl name='Emissão de Relatório' role='client' /&gt;" Guid="43eea079-0231-4462-94a6-795a4cfe5d55" InformativeScreenshot="80a0cdbab0d75d7a0c4927b02fc242eb.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfCrel' title='Emissão de Relatório' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                      </uix:NCheckState.Target>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </uix:NCheckState>
+                  </Sequence>
+                </ActivityAction>
+              </uix:NApplicationCard.Body>
+              <uix:NApplicationCard.TargetApp>
+                <uix:TargetApp Area="784, 371, 351, 338" FilePath="[in_pathusersga]" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJ3SURBVFhHY/j//z/DjV/sunf+cW0G4i93/nP9pykG2QG0C2QnyG6G67/YdYACn7EqpiUG2gmymwHI2IJVAT0w0G6QA2gf7Lgw0G4GrBIU4KvfeP4nZOj8d3Ay+d8+QxGrGmRMdQesOSr+39zcHIytbUyxqkHGVHfA8Wf8/23tTMEOiE7WxaoGGVPdASB87KnA/9VHxP9f+cqDVR4Z43XAmTd8/9edEIPjvTeFsKqD4fPveVHU77wqjFUdMsbrgIU7pODxCcLuXkb/b/7BrhaEm6cooahPyNTGqg4Zk+QAEF4DDFpsakEO8/A2QlFLNQc4uxn/dwP6HsTOq9LAqhYU5yB5R2cTsHqqO6CiVRXMtrE1/X/xIy+G2twKDbB8UZ36fydXE+o6wMnFBCV/z1gjg6Lu/AdecJ4HyS3fL/Hfzh7CpqoDbvziBgcviB+ViJq/p66UBYvbO5r8v/aD+7+VtRl1HQCyGMQvbVID80H44D1BuLrwWD2wWCEw+G//4/pvYUEjB6wH5m2YA9qmQ8p5kENgYqBougXMDTRzAMhwWFbzCzYAi3XOVgDzYWUETR0Awo0TEYXN3ltC/4Mj9cHs5slKYHmaO2Af0FKYAwpq1CFsC/P/h+5D0gTNHQDCoTGQRAfDMSk6cDm6OGDSUjkUB8zZJA2Xo4sDQLWkpSXEEnsHU5Rql6oOOPuW7/+GU2L/N58VxZDbfkkELLf7OmaVu/G0KE45dIzXATd+c4NrP1ADA5s8NTBeB8zeIA0OSlATi1aOwOuA7jmQQgaEQaUcNjWUYrwO2HhGFNy8BjWzr37nxqqGUjwIOiYD3TUb8M7pwHbP/zMAAO3Dw0Zu5GCKAAAAAElFTkSuQmCC" InformativeScreenshot="af1f8c65925a695798d9bbffcdaeba39.png" Selector="&lt;wnd app='sga.exe' cls='TfCrel' title='Emissão de Relatório' /&gt;" />
+              </uix:NApplicationCard.TargetApp>
+            </uix:NApplicationCard>
+          </Sequence>
+        </Sequence>
+        <FlowStep.Next>
+          <FlowStep x:Name="__ReferenceID0" sap2010:WorkflowViewState.IdRef="FlowStep_4">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <av:Point x:Key="ShapeLocation">120,566.5</av:Point>
+                <av:Size x:Key="ShapeSize">110,70</av:Size>
+                <av:PointCollection x:Key="ConnectorLocation">230,601.5 260,601.5 260,173.5 480.00000000000006,173.5</av:PointCollection>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Sequence sap2010:Annotation.AnnotationText="CONFIGURAÇÃO NA PARTE WRITEN CONFIG" DisplayName="Delay and Save" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <Sequence.Variables>
+                <Variable x:TypeArguments="x:String" Name="CaminhoTemporario" />
+              </Sequence.Variables>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsAnnotationDocked">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <uix:NCheckState DisplayName="Delay + Abrir Save - Matriz" EnableIfNotExists="False" sap:VirtualizedContainerService.HintSize="640,2888" sap2010:WorkflowViewState.IdRef="NCheckState_4" Timeout="10800" Version="V3">
+                <uix:NCheckState.IfExists>
+                  <Sequence DisplayName="Destino aparece" sap:VirtualizedContainerService.HintSize="596,2648" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Assign sap:VirtualizedContainerService.HintSize="562,114" sap2010:WorkflowViewState.IdRef="Assign_6">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[CaminhoTemporario]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">C:\Program Files\Microsoft Office\root\Office16\excel.exe</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Pasta1 - Excel" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="562,2472" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" OpenMode="Never" ScopeGuid="4034988f-aad2-4068-ab25-24af82eff9f0" Version="V2" WindowResize="Maximize">
+                      <uix:NApplicationCard.Body>
+                        <ActivityAction x:TypeArguments="x:Object">
+                          <ActivityAction.Argument>
+                            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                          </ActivityAction.Argument>
+                          <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="528,2116" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DisplayName="Keyboard Shortcuts" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="494,211" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_3" Shortcuts="[d(hk)][k(f12)][u(hk)]" Version="V3" />
+                            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="0.3" DelayBefore="0.3" DisplayName="Click 'Locais Anteriores'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="494,189" sap2010:WorkflowViewState.IdRef="NClick_3" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="4034988f-aad2-4068-ab25-24af82eff9f0" Version="V3">
+                              <uix:NClick.Target>
+                                <uix:TargetAnchorable CvType="ArrowButton" DesignTimeRectangle="1088, 37, 20, 22" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd cls='ToolbarWindow32' title='Barra de ferramentas da faixa de endereços' /&gt;&lt;ctrl name='Barra de ferramentas da faixa de endereços' role='tool bar' /&gt;&lt;ctrl name='Locais Anteriores' role='push button' /&gt;" FuzzySelectorArgument="&lt;wnd cls='ToolbarWindow32' title='Barra de ferramentas da faixa de endereços' /&gt;&lt;ctrl name='Barra de ferramentas da faixa de endereços' role='tool bar' /&gt;&lt;ctrl name='Locais Anteriores' role='push button' automationid='' check:text='Locais Anteriores' /&gt;" Guid="b8e21ab9-4751-4d4a-960b-a76325903b3a" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAABgAAAAaCAYAAACtv5zzAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACHSURBVEhL7ZHRCcAgDAU7uks4lDiBg/idclCpFUtUSOmHB0JM5B3qIcbYC1JKYrnMbkA4bMErW6DyL0GMUXLO1+6GHrMew4IQgjjnxHv/kFDTY8aZlmFBHVQkvV7L1BO1gVo4TH9yLdHCYVoARaKFw5IACNbCYVkwyhaofCegsFxmNygYC0RO6mV22N2wfWAAAAAASUVORK5CYII=" InformativeScreenshot="4fcb8c73df8ddb0ce7c04a1afaae04d9.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Salvar como' /&gt;" SearchSteps="Selector, FuzzySelector, Image, CV" Version="V2" Visibility="Interactive" />
+                              </uix:NClick.Target>
+                            </uix:NClick>
+                            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DelayAfter="0.3" DelayBefore="0.3" DisplayName="Type Into 'Z:\0 - Base de dados'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="494,250" sap2010:WorkflowViewState.IdRef="NTypeInto_4" ScopeIdentifier="4034988f-aad2-4068-ab25-24af82eff9f0" Text="[in_localWorkSheet]" Version="V3">
+                              <uix:NTypeInto.Target>
+                                <uix:TargetAnchorable CvTextArgument="Z:\0 - Base de dados" CvType="Text" DesignTimeRectangle="115, 37, 993, 22" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;wnd ctrlid='41477' /&gt;&lt;wnd ctrlid='41477' /&gt;" FuzzySelectorArgument="&lt;wnd ctrlid='41477' /&gt;&lt;wnd ctrlid='41477' /&gt;" Guid="b2ed7f4e-bb41-4349-90ed-76b16e282be4" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAA7kAAAATCAYAAABVyMrVAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALUSURBVHhe7dw9ThtBGIBhjpMzcCDOkBuk5RicgJJTIKVAokuDqKjoJp798zezs7Z3lygyeh7pk4Lx7KyhejPGNwkAAAC+CZELAADAtzFF7s3P3+ZKJv36MfzWAAAAiETuFY7IBQAAaBO5VzgiFwAAoG2K3Nunz+Fflec/IbD+pMf0ke5CcE3z8DEsSOnl6XX+/bOTr116fGg9719M3vsz3d+3vnfJbFm/fU+RCwAA0LZ8kttF6zxo755b8Rnjd2u8Vevu39PLUlB/+WwPzn62rN++p8gFAABoW4jcHGALJ6k5PovT3cPkIA6P5VPh9ae5dfTtDc81s3evLeu37ylyAQAA2pqR2711OYZsjti393Tbff2a7t/KOJtFbRW9l00VfdU18gnyZHo838vw2MEU5d0p8GjhNDg85+Xpvdx75/r2vZ5eU+4Z/4Nh/hpFLgAAQNs8crvYKiO2jNz+6xi1Xxe50dJblUMMN/eZx/L8VLnfawzJ/u+RxzV719fPi9c9tWcI2/g7aLxGkQsAANBWRW5/ajiPunoOURai96LILU4qWwEbg/AwdWzna06Gx4drFnsX+wxa9xKjPe69d33+euleT+5Z/kymv30e7ie+RpELAADQVkRud7pYhNjyFB9AVUXtLHovmioUh+A+ht4Yge23S2fz5y7MyuCczcXrw72u3LP+gK/4GkUuAABAW4jcOjLD5Iit4zeH2Ri2RaSduM7JqdZ11xy+jvvHx8P6Y1jn65w7je6fM0ZkH5DjNXeuX7zX83tOUVv8PI8zvkaRCwAA0DZFbvFhSVEO2Vbk1ieq+TmDKdZWTR96R+Haw6lu5+0jPY77hj2Lt0B3kRjUbzfOE9ae+xCodesX7vXkmsMUe7bXjK9R5AIAALTNP3hqzRwCbP3bks3eEbkAAABt+yLX/JcRuQAAAG0i9wpH5AIAALRNkQsAAADXTuQCAADwTaT0FxQ1AxKEfKQmAAAAAElFTkSuQmCC" InformativeScreenshot="3543a30bfcfb7dea7bda25d9803f5184.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Salvar como' /&gt;" SearchSteps="Selector, FuzzySelector, Image, CV" Version="V2" Visibility="Interactive" />
+                              </uix:NTypeInto.Target>
+                            </uix:NTypeInto>
+                            <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DisplayName="Keyboard Shortcuts" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="494,211" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_4" Shortcuts="[d(hk)][k(enter)][u(hk)]" Version="V3" />
+                            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="494,57" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+                              <ui:CommentOut.Body>
+                                <Sequence DisplayName="Atividades Ignoradas" sap:VirtualizedContainerService.HintSize="450,665" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <uix:NClick ActivateBefore="True" ClickType="Double" DelayAfter="0.3" DelayBefore="0.3" DisplayName="Click 'Erick (\\192.168.50.12)'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="388,158" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="4034988f-aad2-4068-ab25-24af82eff9f0" Version="V3">
+                                    <uix:NClick.Target>
+                                      <uix:TargetAnchorable CvTextArgument="Erick (\\192.168.!" CvType="Text" DesignTimeRectangle="59, 481, 140, 24" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;wnd aaname='Painel do Explorer' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Controlar Host' cls='NamespaceTreeControl' title='Controle da Árvore de Namespace' /&gt;&lt;wnd ctrlid='100' title='Modo de Exibição de Árvore' /&gt;&lt;ctrl idx='2' name='Erick (\\192.168.50.12) (Z:)' role='outline item' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorer' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Controlar Host' cls='NamespaceTreeControl' title='Controle da Árvore de Namespace' /&gt;&lt;wnd ctrlid='100' title='Modo de Exibição de Árvore' /&gt;&lt;ctrl automationid='' name='Erick (\\192.168.50.12) (Z:)' role='outline item' check:text='Erick (\\192.168.50.12) (Z:)' /&gt;" Guid="ccaeaeec-007e-46ff-a4a3-9caa34dab3c1" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAJAAAAAcCAYAAACONDYbAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALFSURBVHhe7ZdBcsMgDEV9Lp8mK5/Hp8llconssqQI+EYWnzSazrRJ4c1oplZAttEzdpcw+TXu9/uPAjwej/LX3zMF+kWYFJ4AU6BBYVJ4AkyBBoVJ4QkwBRoUJoUnwBRoUJgUngBToEFhUngCTIEGhUnhCTAFGhQmhSfAmwt0DduyhEXFdi0/aW57WJc17LdyTJFa343J3PY1LNsWx29xlkZq2JziusVrNL+nXL72VZ38utV70vkGVjNS56t76pxLI/cmMCk8AT5AoNea/j0v1hIZ1z3IMGmSFZbl4qSwr7FxVrokNo7V+WN+Pwb1rqtTMyLX0Aqi6/TvVeYKTApPgCmQQZ7QozkigLWF5Q7kHLXZp1oRe5wRUZ5d17lmOi6Cn1DiC1x0yc8dKJLzW1yMvL3bceXpLdt5Xkg9Rv6Wp9uusG0ma+6zhktdr0DnOS3md3lNpV2p3N8hjb6uXs28LgKTwhPgw76BsCg5X5shx1i8vEi8UTIm/843EbLwsWFNLZZLmPmn7xd+Xfx1pGE1q8Cn+emVmdequ0kWmBSeAB+9A9W8Ok6LaCRI5DErlQuYZiVirnllsJzQzpddJ8ufd8x67p7oFlMz7UDqDDh+8RUGmBSeAIMJFBsWt/n21QVMswqsGbxBfD6oc0Qedl8MU7MjUPN6tOMMTApPgP8nUPfJrmNO2/6JTmNFStsMlkvn6AgkDcUO0W0uu19bs73XVErXT4e4R1Zz2G+g3qKw4zon90qPyQuvFxy8/p8Sy8k5bLNxHTVfX2s1+s22NSNply1zlYinukde18zXIzApPAHeXKA/wHxLHMQnvBGL5T4EJoUnwBSIkJ5k+or5PzApPAGmQIPCpPAEmAINCpPCE2AKNChMCk+AKdCgMCk8AaZAg8Kk8ASYAg0Kk8ITYAo0KEwKT4Ap0KBYIS6XS5N7lgfvI1AIX51zMZDGoBkzAAAAAElFTkSuQmCC" InformativeScreenshot="c23548c8095c129b4a54c2d7121fb9d4.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Salvar como' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                                    </uix:NClick.Target>
+                                  </uix:NClick>
+                                  <uix:NClick ActivateBefore="True" ClickType="Double" DelayAfter="0.3" DelayBefore="0.3" DisplayName="Click '0 - Base de dados'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="388,158" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="4034988f-aad2-4068-ab25-24af82eff9f0" Version="V3">
+                                    <uix:NClick.Target>
+                                      <uix:TargetAnchorable CvTextArgument="0 - Base de dados" CvType="Text" DesignTimeRectangle="204, 128, 236, 22" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;wnd aaname='Painel do Explorer' cls='DirectUIHWND' /&gt;&lt;wnd ctrlid='1121' title='ShellView' /&gt;&lt;wnd aaname='Modo de Exibição de Itens' cls='DirectUIHWND' /&gt;&lt;ctrl name='Modo de Exibição de Itens' role='list' /&gt;&lt;ctrl automationid='0' /&gt;&lt;ctrl automationid='System.ItemNameDisplay' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorer' cls='DirectUIHWND' /&gt;&lt;wnd ctrlid='1121' title='ShellView' /&gt;&lt;wnd aaname='Modo de Exibição de Itens' cls='DirectUIHWND' /&gt;&lt;ctrl name='Modo de Exibição de Itens' role='list' /&gt;&lt;ctrl automationid='0' /&gt;&lt;ctrl automationid='System.ItemNameDisplay' role='editable text' check:text='0 - Base de dados' /&gt;" Guid="69b07c69-9dc4-4179-b104-6bae8dcbdb72" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAPAAAAAaCAYAAACJitF2AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHmSURBVHhe7diNbYMwEIZh5vJAzMM0LJNhXM7YcPingK1UOvV9pFQN4XxO5A+TTB6AWQQYMIwAA4YRYMAwAgwYRoABwwgwYBgBBgyrB3id/TRN4eGWTzz4xurnWJ8e8xpf+jrp7XzXtIOe+tGeQJ9KgGUxztvf9H/PwszqPot3x5jfNhqmnvrRnkCfMsCy+6rt8rO4jl04X9B/ucAJMP6PIsBFYLNAP5Mt6GyMdVa318fxj19c5ZY77N7peGMXV+e4Zbn2Hqyvz3XzuKf++tB4j0CnLwb4XKjN4OigV/uUF4LybmDvlUpl/tNRM1qv6bHueqpwhjDH17o+S6CtL8C3u1oWHL2IhYx51MfjccxL72wnC4/aXNyy7W2J6j1aH5425vprz+tnIrt4aBvnU15EgD5/9B14v3U8F3Fa4HJcn7f3k7CU5za8DFPhcb2a68ueR4Cjy3sEBpQBvizAPIhPZXVhzPhcLhBp8evjynnRkHHudqz9nBSGPRxpzMH65lzvex7hrARanO8R6FcGWKjbxr5dYl/EaYxzcQv1Q46b/Zx2tcutqlrwIQDp+PaoTUjV3v2g9K6+MVfxuGe9pv27APBcPcAATCDAgGEEGDCMAAOGEWDAMAIMGEaAAcMIMGAYAQbM8v4HEWay3/aswREAAAAASUVORK5CYII=" InformativeScreenshot="ce767827ed2ea67e9b451e66a5920cf9.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Salvar como' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                                    </uix:NClick.Target>
+                                  </uix:NClick>
+                                  <uix:NClick ActivateBefore="True" ClickType="Double" DelayAfter="0.3" DelayBefore="0.3" DisplayName="Click 'PPP14 - Lançamento'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="388,158" sap2010:WorkflowViewState.IdRef="NClick_6" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="4034988f-aad2-4068-ab25-24af82eff9f0" Version="V3">
+                                    <uix:NClick.Target>
+                                      <uix:TargetAnchorable CvTextArgument="PPP14 - Lancamento Producao" CvType="Text" DesignTimeRectangle="204, 128, 236, 22" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;wnd aaname='Painel do Explorer' cls='DirectUIHWND' /&gt;&lt;wnd ctrlid='1121' title='ShellView' /&gt;&lt;wnd aaname='Modo de Exibição de Itens' cls='DirectUIHWND' /&gt;&lt;ctrl name='Modo de Exibição de Itens' role='list' /&gt;&lt;ctrl automationid='0' /&gt;&lt;ctrl automationid='System.ItemNameDisplay' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorer' cls='DirectUIHWND' /&gt;&lt;wnd ctrlid='1121' title='ShellView' /&gt;&lt;wnd aaname='Modo de Exibição de Itens' cls='DirectUIHWND' /&gt;&lt;ctrl name='Modo de Exibição de Itens' role='list' /&gt;&lt;ctrl automationid='0' /&gt;&lt;ctrl automationid='System.ItemNameDisplay' role='editable text' check:text='PPP14 - Lançamento Produção' /&gt;" Guid="68146320-3230-428e-9de9-91206117216f" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAPAAAAAaCAYAAACJitF2AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAL/SURBVHhe7Zy7ceMwEIZZkSJHLoO5UjXgDlSBHF4DSpW5BgdOLnYD1wWMxYPcXQIgCEr2wPdj5psjuMDitT+x9s14MCgoKN0WCBgFpeMy/PlrDACgT4aPf8YAAPoEAgagYyBgADoGAgagYyBgADomIeA3Mw6DGSaezcv7XlvgerLvT+aVvwvczs9meLqYW8JWhsZNjPVfU3EWTdxhr98v5mDnNF7t8/WCc9tJRsDzIUlhtdo+zcuTDaTjybZJCTgEHASsaF1b6Sz2sH+vb+eLO//XI31Y0h9zUM+qgGW91cbfLQ+NAmy0B3uAgBWta6s5ixZ+8173yc8LmFKq45v/984C9l/5AI3B258pnfe2w/mT9QvZQrC5VG/Nl00FKS2M7d2NF+rCd0gfvS3uQ24+9D62tcQxhY95fhK9J7zun8cjzTHMoeST2Q72I6v9pMcgtuyjpWpdQPNNKXSE2nAB0yGHPnSAD7uBeRt6ZsEjfi73QScFrUn4ivN2vlh/4VvN09qEUJPzUX1C2ym4XdCn1i77Lc+Jr7HkU9r8h4nb9NxivW0f19cFNBW/xOKCa7XxNvN7CojpkHMCdoe55jNz2EFQHh4svD2ru7FSY1i2+tJ1sY6AE23Jh7Il5kc32vK2on58LN5ng0+yiTMpzI3Xt+5j9bqApiKFvoctQm3iQdEzD7LA5ls4M64ICnbTL9qzei7wWnzpejaoSz6UrTrQtc+CreSTbPcUsHivsq+qdQHNDwpYsQiWWjLj0pc++nMBEtvo9ryeSf2afOk6PafSyrU+2sYCOxH4Sx9rtpJPaZMptN+rqZ+7WaVt2z7WrAtofomA5S3uA8cHkb/VT2bcdGvOvnxQ7fHF6i4wZ9/rKbS/iea22gfvx9E+V2wlnyzllb/Ekjb/X4S8L40Tfa7to6VqXUCTEDCIwbS8LcEmsI8PBwLOYm+QeOuBHWAfHwkEnCCmrdPPZKAJ7OPjgYAB6BgIGICOgYAB6Bj8UTsAOgZ/VhYFpeMCAaOgdFuM+QIJSKa0fQy9hAAAAABJRU5ErkJggg==" InformativeScreenshot="e0e1b17f0bab728e8806668e504cfb73.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Salvar como' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                                    </uix:NClick.Target>
+                                  </uix:NClick>
+                                </Sequence>
+                              </ui:CommentOut.Body>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </ui:CommentOut>
+                            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Matriz salvar" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="494,250" sap2010:WorkflowViewState.IdRef="NTypeInto_5" ScopeIdentifier="4034988f-aad2-4068-ab25-24af82eff9f0" Text="[varAnoMesAtual]" Version="V3">
+                              <uix:NTypeInto.Target>
+                                <uix:TargetAnchorable CvElementArea="132, 527, 1218, 25" CvTextArea="138, 532, 34, 12" CvTextArgument="Pasta1" CvType="InputBox" DesignTimeRectangle="136, 531, 1194, 17" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;wnd aaname='Painel do Explorer' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome do arquivo:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorer' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome do arquivo:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" Guid="80d5a7dd-6dc0-465b-887e-5e0a5f05a661" ImageBase64="iVBORw0KGgoAAAANSUhEUgAABK4AAAAVCAYAAABv2KbaAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGJSURBVHhe7dzRbYMwFEBRz+WBPA/TsAzDuBgwCQQaaFXVUs6R8kGw4f/qmZABAAAAoEHCFQAAAABNEq4AAAAAaJJwBQAAAECThCsAAAAAmnQSrvqcQshh/cXcDcutv9Sn8V1pfDsAAAAAn+6bcPWIVUMXc4hdvt+uts85N+QuhhxSGtcLVwAAAABcDFfXA9Te3X1lvXAFAAAAwA/DVZ+ejhGmmpmWqanl/9SXPa/rjvdWwhUAAAAAs18eFXxaV75PdRiiziauju4JVwAAAADMLn6cfReTpo+o13tLfBq6HMfruClRB3HqaO9KuAIAAABgdvGo4JMpUNW4VI4HbtdN01mhHBUsV7vnvNkrXAEAAABQ3Q9XZWKqHhucQtTruhKv5smr3XPe7hWuAAAAAJjdD1fTpNRy1C+mnOrU1OYI4CM+rR9jn0awTvauhCsAAAAAZifhCgAAAAD+l3AFAAAAQJOEKwAAAACaJFwBAAAA0CThCgAAAIAmCVcAAAAANEm4AgAAAKBBOX8BXJunjOkBgrIAAAAASUVORK5CYII=" InformativeScreenshot="4f83757b0562400f616661d710272d1b.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Salvar como' /&gt;" SearchSteps="Selector, FuzzySelector, Image, CV" Version="V2" Visibility="Interactive" />
+                              </uix:NTypeInto.Target>
+                            </uix:NTypeInto>
+                            <uix:NClick ActivateBefore="True" ClickType="Single" CursorMotionType="Smooth" DelayAfter="0.3" DelayBefore="0.3" DisplayName="Click 'unchecked'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="494,189" sap2010:WorkflowViewState.IdRef="NClick_7" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="4034988f-aad2-4068-ab25-24af82eff9f0" Version="V3">
+                              <uix:NClick.Target>
+                                <uix:TargetAnchorable CvElementArea="1150, 657, 88, 26" CvTextArea="1177, 663, 33, 12" CvTextArgument="Salvar" CvType="Button" DesignTimeRectangle="1150, 657, 88, 26" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd ctrlid='1' title='&amp;amp;Salvar' /&gt;" FuzzySelectorArgument="&lt;wnd ctrlid='1' title='&amp;amp;Salvar' check:text='unchecked' /&gt;" Guid="02acb675-1ed3-48cd-b58a-7dcd54202f15" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAFwAAAAeCAYAAAChf3k/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFdSURBVGhD7ZbBkcMgDADpiW6oJD9aoRWquLc7cAc6wMBJsXLnGdsa5aLHjpGR8lgLEbeuKxhymHBhTLgwRLh7fBk3QByTgEk2zkMck6AnLMtiXIAJF8aEC2PChTHhwugTngI45zoBEpczSRCch5i5PZ3oEp4jeCy5xDGh/R0m/By1u32EzO2xmPCTVIEOfMy7vRTGmCmE1N8P4RmidxDwaUAf77faEPyB0XUdyoRXNnlVDhE4wV2N1lXwlLlJ3tc/1/If904UCu+0eY6kkcuUEd7Wo1PLGo+mP2vl0Cu8kGM57rVryWVaTwAvrebXjh3P9jsHa6XQJTyVfyVTwDZamjh8mTaBL6TVPR9Kd6OZfLRWCF3Cm4Rx9AtzJv/MddeEvpLW89AsP14rgzLh/x9VwmdnP8HlviuqhH8CJlwYEy6MCRfmsHDjWohjEjDJxnmIYxwY92PChTHhoqzwDYI7meHjJaHSAAAAAElFTkSuQmCC" InformativeScreenshot="5a2d22fd463d9dd1794a68b90384f20a.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Salvar como' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                              </uix:NClick.Target>
+                            </uix:NClick>
+                            <uix:NCheckState DisplayName="Check App State 'Confirmar Salvar como'" EnableIfNotExists="False" sap:VirtualizedContainerService.HintSize="494,493" sap2010:WorkflowViewState.IdRef="NCheckState_3" ScopeIdentifier="4034988f-aad2-4068-ab25-24af82eff9f0" Version="V3">
+                              <uix:NCheckState.IfExists>
+                                <Sequence DisplayName="Destino aparece" sap:VirtualizedContainerService.HintSize="450,244" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <uix:NClick ActivateBefore="True" ClickType="Single" CursorMotionType="Smooth" DelayAfter="0.3" DelayBefore="0.3" DisplayName="Click '&amp;Sim'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,182" sap2010:WorkflowViewState.IdRef="NClick_8" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="4034988f-aad2-4068-ab25-24af82eff9f0" Version="V3">
+                                    <uix:NClick.Target>
+                                      <uix:TargetAnchorable CvElementArea="206, 100, 68, 23" CvTextArea="229, 105, 22, 12" CvTextArgument="Sim" CvType="Button" DesignTimeRectangle="206, 100, 68, 23" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd aaname='Confirmar Salvar como' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Sim' cls='Button' title='&amp;amp;Sim' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Confirmar Salvar como' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Sim' cls='Button' title='&amp;amp;Sim' check:text='&amp;amp;Sim' /&gt;" Guid="37005b3f-3bc9-4cd6-b618-f94eddcab137" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAEgAAAAbCAYAAADf98keAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAD0SURBVFhH7ZTLEYMwDAXdk7txM2rFDVCES3EH7kDxHwIEXciITN5hZ2wZDtrRk0kpMfgMBAlAkMCboGVZQGbr5CAoxvjXQJAABAlAkAAECegK8o6NMR3HvtQCsTWWKey+VUJPUBXRpfQ7+c37Q9ATVKbHEoeztwehJyh6djlalsJJfUSsn32ZthZFl6cskJ3RPP5/L4qCCoHJro232l5Qfh+T1nfWlFLvm5h+AWVBnbqPhqSTCZoLW7rfzzMEZWpsnM9nCGrkvbI21qLWogNBndJc2z+VOj2jDkE/AwQJQJAABAlAkIAoCFwIAkcgSACCLkn8AhHzEUULOhLBAAAAAElFTkSuQmCC" InformativeScreenshot="1d4b5ed3448f428538aeec65ff2c6014.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Confirmar Salvar como' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                                    </uix:NClick.Target>
+                                  </uix:NClick>
+                                </Sequence>
+                              </uix:NCheckState.IfExists>
+                              <uix:NCheckState.IfNotExists>
+                                <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="450,106" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </Sequence>
+                              </uix:NCheckState.IfNotExists>
+                              <uix:NCheckState.Target>
+                                <uix:TargetAnchorable DesignTimeRectangle="8, 31, 350, 101" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;wnd aaname='Confirmar Salvar como' cls='DirectUIHWND' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Confirmar Salvar como' cls='DirectUIHWND' check:text='Confirmar Salvar como' /&gt;" Guid="f30d49fb-4a19-4cfc-acc5-7e1afa215302" ImageBase64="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" InformativeScreenshot="af6f0bb7a6a86be39776549c5b2acf01.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Confirmar Salvar como' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                              </uix:NCheckState.Target>
+                            </uix:NCheckState>
+                            <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DelayAfter="1" DelayBefore="1" DelayBetweenShortcuts="0.2" DisplayName="Keyboard Shortcuts" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="494,204" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_5" Shortcuts="[d(hk)][d(alt)][k(f4)][u(alt)][u(hk)]" Version="V3" />
+                          </Sequence>
+                        </ActivityAction>
+                      </uix:NApplicationCard.Body>
+                      <uix:NApplicationCard.TargetApp>
+                        <uix:TargetApp Area="429, 295, 984, 561" FilePath="[CaminhoTemporario]" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGvSURBVFhH7Zc9SEJRGIZdo9B+pRoShwhChIoQhCBbgsgpGgJpKyKIaAmClqDBoSmyLQikrbaCppaksdvUGDQ1FjQ0fvlezpGjfefcn86FkF548Hr4vvO+nh/U2L+8lK6uO3XIL1O1gyA4wkYvzsQEY2JE2OjFmZjgTEwIG704ExOciQlhoxdnYoIzMSFs9Bo5LpEXqcpq+ADd+wWnDoWhZ3eWBjYKbojfBGAn90vH/CjFt/ON9zKIX/5WgNRhke5fnlz2bk4a4zOVtcY4ntUe6ytw+nBJ0MfXpxsIYzCG8Npabz0ATGEOle/OafFsx32GskcrTbUgkjOweVV2DRFEfnqE4WojO4TSGHp9f2NrQGQBrp9rwp7fe0l8OkXJpQkaLOVcuBoTbAC579gCeR6wLVyt9QA4hFhyCPsOIPVWqFgPwF1DGeji8bapFlgNoF45dcnlrYBQo/ZEcgaC0BYBQn8dJ7byPwIERfzs0KtzfIh0dGWGKZFLRxugd26MvEguT7KT+0HY6NW3kCET/cUsO7FfhI1eXJNNhI1eXJNNhI1e9SKntcki3n/N2lyx2De7iUsgzKBEqQAAAABJRU5ErkJggg==" InformativeScreenshot="51ad06710db8804a88e806514a92020b.png" Selector="&lt;wnd app='excel.exe' cls='XLMAIN' title='Pasta* - Excel' /&gt;" />
+                      </uix:NApplicationCard.TargetApp>
+                    </uix:NApplicationCard>
+                  </Sequence>
+                </uix:NCheckState.IfExists>
+                <uix:NCheckState.IfNotExists>
+                  <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="450,106" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </Sequence>
+                </uix:NCheckState.IfNotExists>
+                <uix:NCheckState.Target>
+                  <uix:TargetAnchorable CvType="Button" DesignTimeRectangle="791, 0, 161, 40" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;uia cls='MSTaskListWClass' name='Aplicativos em execução' /&gt;&lt;uia automationid='Microsoft.Office.EXCEL.EXE.15' name='Pasta* - Excel - * executando o windows' role='botão' /&gt;" FuzzySelectorArgument="&lt;uia cls='MSTaskListWClass' name='Aplicativos em execução' /&gt;&lt;uia automationid='Microsoft.Office.EXCEL.EXE.15' name='Pasta1 - Excel - 1 executando o windows' role='botão' check:fulltext='Pasta1 - Excel - 1 executando o windows' /&gt;" Guid="35d96311-08e9-4b54-b087-4305bf7b2864" ImageBase64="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" InformativeScreenshot="eba6ff3a9a88a54f6ea81872efe8001e.png" ScopeSelectorArgument="&lt;wnd app='explorer.exe' cls='Shell_TrayWnd' idx='*' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                </uix:NCheckState.Target>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </uix:NCheckState>
+            </Sequence>
+            <FlowStep.Next>
+              <FlowStep x:Name="__ReferenceID1" sap2010:WorkflowViewState.IdRef="FlowStep_5">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <av:Point x:Key="ShapeLocation">480.00000000000006,138.5</av:Point>
+                    <av:Size x:Key="ShapeSize">110,70</av:Size>
+                    <av:PointCollection x:Key="ConnectorLocation">535,208.5 535,238.5 540,238.5 540,325</av:PointCollection>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Sequence DisplayName="MêsAnterior" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="s:DateTime" Name="varLastMonth" />
+                    <Variable x:TypeArguments="s:DateTime" Name="__FinalMesAnterior" />
+                    <Variable x:TypeArguments="s:DateTime" Name="__InicioMesAnterior" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:Comment DisplayName="Comentário" sap:VirtualizedContainerService.HintSize="1042,88" sap2010:WorkflowViewState.IdRef="Comment_7" Text="// 1º Pegar final do mes anterior a hoje" />
+                  <Assign sap:VirtualizedContainerService.HintSize="1042,114" sap2010:WorkflowViewState.IdRef="Assign_8">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="s:DateTime">[varLastMonth]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="s:DateTime" xml:space="preserve">[New  DateTime(__Hoje.Year, __Hoje.Month, 1).AddMonths(-1)]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <ui:Comment DisplayName="Comentário" sap:VirtualizedContainerService.HintSize="1042,107" sap2010:WorkflowViewState.IdRef="Comment_4" Text="// 2º Pegar por HOJE o Inicio e Fim de um periodo" />
+                  <Parallel sap:VirtualizedContainerService.HintSize="1042,57" sap2010:WorkflowViewState.IdRef="Parallel_3">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Assign sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="Assign_9">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="s:DateTime">[__FinalMesAnterior]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="s:DateTime" xml:space="preserve">[new  datetime(__Hoje.year,__Hoje.month,1).AddDays(-1)]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Assign sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="Assign_10">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="s:DateTime">[__InicioMesAnterior]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="s:DateTime" xml:space="preserve">[new  datetime(__finalMesAnterior.year,varLastMonth.Month,1)]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                  </Parallel>
+                  <ui:Comment DisplayName="Comentário" sap:VirtualizedContainerService.HintSize="1042,107" sap2010:WorkflowViewState.IdRef="Comment_5" Text="// 3º Formatar valores para String              &quot;dd/mm/aaaa&quot;" />
+                  <Parallel sap:VirtualizedContainerService.HintSize="1042,161" sap2010:WorkflowViewState.IdRef="Parallel_4">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Assign sap:VirtualizedContainerService.HintSize="474,82" sap2010:WorkflowViewState.IdRef="Assign_11">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[varStartDateAnterior]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[__InicioMesAnterior.tostring("dd-MM-yyyy")]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Assign sap:VirtualizedContainerService.HintSize="474,82" sap2010:WorkflowViewState.IdRef="Assign_12">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[varEndDateAnterior]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[__FinalMesAnterior.tostring("dd-MM-yyyy")]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                  </Parallel>
+                  <ui:Comment DisplayName="Comentário" sap:VirtualizedContainerService.HintSize="1042,107" sap2010:WorkflowViewState.IdRef="Comment_6" Text="// 4º Fixar Variavel com o nome para o arquivo" />
+                  <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="1042,179" sap2010:WorkflowViewState.IdRef="MultipleAssign_3">
+                    <ui:MultipleAssign.AssignOperations>
+                      <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+                        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_4">
+                          <ui:AssignOperation.To>
+                            <OutArgument x:TypeArguments="x:String">[varAnoMesAnterior]</OutArgument>
+                          </ui:AssignOperation.To>
+                          <ui:AssignOperation.Value>
+                            <InArgument x:TypeArguments="x:String">[__InicioMesAnterior.tostring("yyyy.MM")]</InArgument>
+                          </ui:AssignOperation.Value>
+                        </ui:AssignOperation>
+                        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_10">
+                          <ui:AssignOperation.To>
+                            <OutArgument x:TypeArguments="x:String">[Out_PeriodoMesAnterior]</OutArgument>
+                          </ui:AssignOperation.To>
+                          <ui:AssignOperation.Value>
+                            <InArgument x:TypeArguments="x:String">[varStartDateAnterior +" à " + varEndDateAnterior]</InArgument>
+                          </ui:AssignOperation.Value>
+                        </ui:AssignOperation>
+                      </scg:List>
+                    </ui:MultipleAssign.AssignOperations>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:MultipleAssign>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1042,48" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="[UiPath.Core.Activities.LogLevel.Warn]" Message="[varStartDateAnterior +&quot;    &quot; + varEndDateAnterior]">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:LogMessage>
+                </Sequence>
+                <FlowStep.Next>
+                  <FlowStep x:Name="__ReferenceID4" sap2010:WorkflowViewState.IdRef="FlowStep_1">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <av:Point x:Key="ShapeLocation">485,325</av:Point>
+                        <av:Size x:Key="ShapeSize">110,70</av:Size>
+                        <av:PointCollection x:Key="ConnectorLocation">540,395 540,425 535,425 535,566.5</av:PointCollection>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Sequence sap2010:Annotation.AnnotationText="CONFIGURE OS PARAMETROS QUE PRECISA (CASO PRECISE DE VARIAVEIS OU MUDAR ALGO CONTATE ERICK )" DisplayName="Parameters" sap:VirtualizedContainerService.HintSize="1090,3828" sap2010:WorkflowViewState.IdRef="Sequence_78">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsAnnotationDocked">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:KillProcess ContinueOnError="{x:Null}" Process="{x:Null}" AppliesTo="OnlyCurrentUser" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="1056,165" sap2010:WorkflowViewState.IdRef="KillProcess_3" ProcessName="EXCEL.EXE" />
+                      <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Parâmetros para o Relatório" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="1056,1811" sap2010:WorkflowViewState.IdRef="NApplicationCard_16" OpenMode="Never" ScopeGuid="f7b5d401-e83c-45ac-9ab6-173fdebbcc06" Version="V2">
+                        <uix:NApplicationCard.Body>
+                          <ActivityAction x:TypeArguments="x:Object">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="528,1488" sap2010:WorkflowViewState.IdRef="Sequence_81">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <uix:NCheckState DelayBefore="0.3" DisplayName="Show Parameters" EnableIfNotExists="False" sap:VirtualizedContainerService.HintSize="494,1426" sap2010:WorkflowViewState.IdRef="NCheckState_20" ScopeIdentifier="f7b5d401-e83c-45ac-9ab6-173fdebbcc06" Timeout="5" Version="V3">
+                                <uix:NCheckState.IfExists>
+                                  <Sequence DisplayName="Destino aparece" sap:VirtualizedContainerService.HintSize="450,1144" sap2010:WorkflowViewState.IdRef="Sequence_79">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DelayAfter="0.3" DelayBefore="0.3" DisplayName="varStarDate" EmptyFieldMode="None" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,250" sap2010:WorkflowViewState.IdRef="NTypeInto_17" ScopeIdentifier="f7b5d401-e83c-45ac-9ab6-173fdebbcc06" Text="[varStartDateAnterior]" Version="V3">
+                                      <uix:NTypeInto.Target>
+                                        <uix:TargetAnchorable CVScreenId="a0b54a5d-eaed-439c-b62b-e065bfcc4a83" DesignTimeRectangle="74, 39, 87, 22" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;wnd cls='TGroupBox' title='Filtro' /&gt;&lt;wnd cls='TDateEdit' idx='2' /&gt;" Guid="b40c568c-2356-4e9f-96f5-f2087ddccd6a" InformativeScreenshot="fd9274d1c3b6941dbf8bc9030a3e59a1.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfRpes1' title='Relatório de Pesagens' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                                      </uix:NTypeInto.Target>
+                                    </uix:NTypeInto>
+                                    <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DisplayName="Next Parameter" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,211" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_36" ScopeIdentifier="f7b5d401-e83c-45ac-9ab6-173fdebbcc06" Shortcuts="[d(hk)][k(Tab)][u(hk)]" Version="V3" />
+                                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DelayAfter="0.3" DelayBefore="0.3" DisplayName="varEndDate" EmptyFieldMode="None" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,250" sap2010:WorkflowViewState.IdRef="NTypeInto_18" ScopeIdentifier="f7b5d401-e83c-45ac-9ab6-173fdebbcc06" Text="[varEndDateAnterior]" Version="V3">
+                                      <uix:NTypeInto.Target>
+                                        <uix:TargetAnchorable CVScreenId="a0b54a5d-eaed-439c-b62b-e065bfcc4a83" DesignTimeRectangle="231, 39, 87, 22" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;wnd cls='TGroupBox' title='Filtro' /&gt;&lt;wnd cls='TDateEdit' /&gt;" Guid="de5c9b4b-a1ee-4b67-8fdf-a38d35dc6cc7" InformativeScreenshot="01a3f8ec8b82657cbbfc84707e451adb.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfRpes1' title='Relatório de Pesagens' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                                      </uix:NTypeInto.Target>
+                                    </uix:NTypeInto>
+                                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Placa'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,189" sap2010:WorkflowViewState.IdRef="NClick_35" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="f7b5d401-e83c-45ac-9ab6-173fdebbcc06" Version="V4">
+                                      <uix:NClick.Target>
+                                        <uix:TargetAnchorable CVScreenId="a0b54a5d-eaed-439c-b62b-e065bfcc4a83" DesignTimeRectangle="13, 408, 84, 20" DesignTimeScaleFactor="1" ElementType="RadioButton" FullSelectorArgument="&lt;wnd cls='TRadioGroup' title='Classificação' /&gt;&lt;wnd cls='TGroupButton' title='Placa' /&gt;" Guid="8ec34e39-130b-4910-b600-f1c6cb5da08c" InformativeScreenshot="160e916b1719e67bfe187b92245329bf.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfRpes1' title='Relatório de Pesagens' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                                      </uix:NClick.Target>
+                                    </uix:NClick>
+                                    <uix:NClick ActivateBefore="True" ClickType="Double" CursorMotionType="Smooth" DelayAfter="0.3" DelayBefore="0.3" DisplayName="Click 'Emite [F10]'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,182" sap2010:WorkflowViewState.IdRef="NClick_36" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="f7b5d401-e83c-45ac-9ab6-173fdebbcc06" Version="V3">
+                                      <uix:NClick.Target>
+                                        <uix:TargetAnchorable CVScreenId="a0b54a5d-eaed-439c-b62b-e065bfcc4a83" DesignTimeRectangle="509, 31, 88, 25" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd cls='TBitBtn' title=' Emite [F10]' /&gt;" Guid="9e973a42-f665-48e3-8de5-e4eec2dbf0dc" InformativeScreenshot="0da79dfdb43cb37fa519f9b93779589f.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfRpes1' title='Relatório de Pesagens' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                                      </uix:NClick.Target>
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                    </uix:NClick>
+                                  </Sequence>
+                                </uix:NCheckState.IfExists>
+                                <uix:NCheckState.IfNotExists>
+                                  <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="450,106" sap2010:WorkflowViewState.IdRef="Sequence_80">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                  </Sequence>
+                                </uix:NCheckState.IfNotExists>
+                                <uix:NCheckState.Target>
+                                  <uix:TargetAnchorable DesignTimeRectangle="3, 26, 597, 437" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;ctrl name='Relatório de Pesagens' role='client' /&gt;" Guid="8968e3f6-64d7-420f-b5c6-89211681e4d3" InformativeScreenshot="f373e613b874344bd5ee494b544cec5a.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfRpes1' title='Relatório de Pesagens' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                                </uix:NCheckState.Target>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </uix:NCheckState>
+                            </Sequence>
+                          </ActivityAction>
+                        </uix:NApplicationCard.Body>
+                        <uix:NApplicationCard.TargetApp>
+                          <uix:TargetApp Area="96, 86, 603, 466" FilePath="[in_pathusersga]" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJ3SURBVFhHY/j//z/DjV/sunf+cW0G4i93/nP9pykG2QG0C2QnyG6G67/YdYACn7EqpiUG2gmymwHI2IJVAT0w0G6QA2gf7Lgw0G4GrBIU4KvfeP4nZOj8d3Ay+d8+QxGrGmRMdQesOSr+39zcHIytbUyxqkHGVHfA8Wf8/23tTMEOiE7WxaoGGVPdASB87KnA/9VHxP9f+cqDVR4Z43XAmTd8/9edEIPjvTeFsKqD4fPveVHU77wqjFUdMsbrgIU7pODxCcLuXkb/b/7BrhaEm6cooahPyNTGqg4Zk+QAEF4DDFpsakEO8/A2QlFLNQc4uxn/dwP6HsTOq9LAqhYU5yB5R2cTsHqqO6CiVRXMtrE1/X/xIy+G2twKDbB8UZ36fydXE+o6wMnFBCV/z1gjg6Lu/AdecJ4HyS3fL/Hfzh7CpqoDbvziBgcviB+ViJq/p66UBYvbO5r8v/aD+7+VtRl1HQCyGMQvbVID80H44D1BuLrwWD2wWCEw+G//4/pvYUEjB6wH5m2YA9qmQ8p5kENgYqBougXMDTRzAMhwWFbzCzYAi3XOVgDzYWUETR0Awo0TEYXN3ltC/4Mj9cHs5slKYHmaO2Af0FKYAwpq1CFsC/P/h+5D0gTNHQDCoTGQRAfDMSk6cDm6OGDSUjkUB8zZJA2Xo4sDQLWkpSXEEnsHU5Rql6oOOPuW7/+GU2L/N58VxZDbfkkELLf7OmaVu/G0KE45dIzXATd+c4NrP1ADA5s8NTBeB8zeIA0OSlATi1aOwOuA7jmQQgaEQaUcNjWUYrwO2HhGFNy8BjWzr37nxqqGUjwIOiYD3TUb8M7pwHbP/zMAAO3Dw0Zu5GCKAAAAAElFTkSuQmCC" InformativeScreenshot="ccf4386ed49890327089847a39411da2.png" Selector="&lt;wnd app='sga.exe' cls='TfRpes1' title='Relatório de Pesagens' /&gt;" />
+                        </uix:NApplicationCard.TargetApp>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </uix:NApplicationCard>
+                      <Sequence DisplayName="Emitir em Excel" sap:VirtualizedContainerService.HintSize="1056,1792" sap2010:WorkflowViewState.IdRef="Sequence_88">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Seleção de Empresa e Filial" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="1022,847" sap2010:WorkflowViewState.IdRef="NApplicationCard_17" IsDisplayNameAuto="True" OpenMode="Never" ScopeGuid="1e253cb6-9c3d-44da-bf30-ae814753f589" Version="V2">
+                          <uix:NApplicationCard.Body>
+                            <ActivityAction x:TypeArguments="x:Object">
+                              <ActivityAction.Argument>
+                                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                              </ActivityAction.Argument>
+                              <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="528,548" sap2010:WorkflowViewState.IdRef="Sequence_84">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <uix:NCheckState DisplayName="Check App State 'Seleção de Empresa e Fi…'" EnableIfNotExists="False" sap:VirtualizedContainerService.HintSize="494,486" sap2010:WorkflowViewState.IdRef="NCheckState_21" ScopeIdentifier="1e253cb6-9c3d-44da-bf30-ae814753f589" Version="V4">
+                                  <uix:NCheckState.IfExists>
+                                    <Sequence DisplayName="Destino aparece" sap:VirtualizedContainerService.HintSize="450,244" sap2010:WorkflowViewState.IdRef="Sequence_82">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Confirma'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,182" sap2010:WorkflowViewState.IdRef="NClick_37" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="1e253cb6-9c3d-44da-bf30-ae814753f589" Version="V4">
+                                        <uix:NClick.Target>
+                                          <uix:TargetAnchorable CVScreenId="3f8bf3d0-3a58-47be-acaf-da57fcdeb80d" DesignTimeRectangle="499, 151, 75, 25" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd cls='TBitBtn' title='Confirma' /&gt;" Guid="e38467bc-aeb8-4f63-95c0-5b0421073448" InformativeScreenshot="e634301a81e160b6c45869141547c9c2.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfEmpFilOp' title='Seleção de Empresa e Filial' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                                        </uix:NClick.Target>
+                                      </uix:NClick>
+                                    </Sequence>
+                                  </uix:NCheckState.IfExists>
+                                  <uix:NCheckState.IfNotExists>
+                                    <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="450,91" sap2010:WorkflowViewState.IdRef="Sequence_83">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                    </Sequence>
+                                  </uix:NCheckState.IfNotExists>
+                                  <uix:NCheckState.Target>
+                                    <uix:TargetAnchorable DesignTimeRectangle="3, 26, 576, 182" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;ctrl name='Seleção de Empresa e Filial' role='client' /&gt;" Guid="a60882a0-e4b3-456e-89de-b3d8333e657f" InformativeScreenshot="fcc2a55aad83ba60b1fbfb669115a1f8.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfEmpFilOp' title='Seleção de Empresa e Filial' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                                  </uix:NCheckState.Target>
+                                </uix:NCheckState>
+                              </Sequence>
+                            </ActivityAction>
+                          </uix:NApplicationCard.Body>
+                          <uix:NApplicationCard.TargetApp>
+                            <uix:TargetApp Area="669, 434, 582, 211" FilePath="[in_pathusersga]" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJ3SURBVFhHY/j//z/DjV/sunf+cW0G4i93/nP9pykG2QG0C2QnyG6G67/YdYACn7EqpiUG2gmymwHI2IJVAT0w0G6QA2gf7Lgw0G4GrBIU4KvfeP4nZOj8d3Ay+d8+QxGrGmRMdQesOSr+39zcHIytbUyxqkHGVHfA8Wf8/23tTMEOiE7WxaoGGVPdASB87KnA/9VHxP9f+cqDVR4Z43XAmTd8/9edEIPjvTeFsKqD4fPveVHU77wqjFUdMsbrgIU7pODxCcLuXkb/b/7BrhaEm6cooahPyNTGqg4Zk+QAEF4DDFpsakEO8/A2QlFLNQc4uxn/dwP6HsTOq9LAqhYU5yB5R2cTsHqqO6CiVRXMtrE1/X/xIy+G2twKDbB8UZ36fydXE+o6wMnFBCV/z1gjg6Lu/AdecJ4HyS3fL/Hfzh7CpqoDbvziBgcviB+ViJq/p66UBYvbO5r8v/aD+7+VtRl1HQCyGMQvbVID80H44D1BuLrwWD2wWCEw+G//4/pvYUEjB6wH5m2YA9qmQ8p5kENgYqBougXMDTRzAMhwWFbzCzYAi3XOVgDzYWUETR0Awo0TEYXN3ltC/4Mj9cHs5slKYHmaO2Af0FKYAwpq1CFsC/P/h+5D0gTNHQDCoTGQRAfDMSk6cDm6OGDSUjkUB8zZJA2Xo4sDQLWkpSXEEnsHU5Rql6oOOPuW7/+GU2L/N58VxZDbfkkELLf7OmaVu/G0KE45dIzXATd+c4NrP1ADA5s8NTBeB8zeIA0OSlATi1aOwOuA7jmQQgaEQaUcNjWUYrwO2HhGFNy8BjWzr37nxqqGUjwIOiYD3TUb8M7pwHbP/zMAAO3Dw0Zu5GCKAAAAAElFTkSuQmCC" InformativeScreenshot="2105123d7e52f8d522dffa391c348651.png" Selector="&lt;wnd app='sga.exe' cls='TfEmpFilOp' title='Seleção de Empresa e Filial' /&gt;" Version="V2" />
+                          </uix:NApplicationCard.TargetApp>
+                        </uix:NApplicationCard>
+                        <uix:NApplicationCard AttachMode="ByInstance" CloseMode="IfOpenedByAppBrowser" DisplayName="Use Application: Emissão de Relatório" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="1022,862" sap2010:WorkflowViewState.IdRef="NApplicationCard_18" OpenMode="Never" ScopeGuid="349fd5bb-4d1e-474c-8d83-88ee998ef58d" Version="V2">
+                          <uix:NApplicationCard.Body>
+                            <ActivityAction x:TypeArguments="x:Object">
+                              <ActivityAction.Argument>
+                                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                              </ActivityAction.Argument>
+                              <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="988,548" sap2010:WorkflowViewState.IdRef="Sequence_87">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <uix:NCheckState DelayBefore="0.3" DisplayName="Check App State 'Emissão de Relatório'" sap:VirtualizedContainerService.HintSize="954,486" sap2010:WorkflowViewState.IdRef="NCheckState_22" ScopeIdentifier="349fd5bb-4d1e-474c-8d83-88ee998ef58d" Version="V3">
+                                  <uix:NCheckState.IfExists>
+                                    <Sequence DisplayName="Destino aparece" sap:VirtualizedContainerService.HintSize="450,244" sap2010:WorkflowViewState.IdRef="Sequence_85">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <uix:NClick ActivateBefore="True" ClickType="Single" CursorMotionType="Smooth" DelayAfter="0.3" DelayBefore="0.3" DisplayName="Click '&amp;Excel'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,182" sap2010:WorkflowViewState.IdRef="NClick_38" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="349fd5bb-4d1e-474c-8d83-88ee998ef58d" Version="V3">
+                                        <uix:NClick.Target>
+                                          <uix:TargetAnchorable CVScreenId="8e828955-64a1-412c-8d76-f73d686cbde5" DesignTimeRectangle="258, 167, 84, 25" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd aaname='Excel' cls='TBitBtn' title='&amp;amp;Excel' /&gt;" Guid="ac777ade-6256-49a5-89cf-6477f92c5ad6" InformativeScreenshot="0dac0c17d842b14767f7eede6de2f376.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfCrel' title='Emissão de Relatório' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                                        </uix:NClick.Target>
+                                      </uix:NClick>
+                                    </Sequence>
+                                  </uix:NCheckState.IfExists>
+                                  <uix:NCheckState.IfNotExists>
+                                    <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="450,172" sap2010:WorkflowViewState.IdRef="Sequence_86">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="416,110" sap2010:WorkflowViewState.IdRef="MessageBox_9" Text="[&quot;Erro&quot;]" />
+                                    </Sequence>
+                                  </uix:NCheckState.IfNotExists>
+                                  <uix:NCheckState.Target>
+                                    <uix:TargetAnchorable DesignTimeRectangle="3, 26, 345, 309" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;ctrl name='Emissão de Relatório' role='client' /&gt;" Guid="43eea079-0231-4462-94a6-795a4cfe5d55" InformativeScreenshot="80a0cdbab0d75d7a0c4927b02fc242eb.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfCrel' title='Emissão de Relatório' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                                  </uix:NCheckState.Target>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </uix:NCheckState>
+                              </Sequence>
+                            </ActivityAction>
+                          </uix:NApplicationCard.Body>
+                          <uix:NApplicationCard.TargetApp>
+                            <uix:TargetApp Area="784, 371, 351, 338" FilePath="[in_pathusersga]" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJ3SURBVFhHY/j//z/DjV/sunf+cW0G4i93/nP9pykG2QG0C2QnyG6G67/YdYACn7EqpiUG2gmymwHI2IJVAT0w0G6QA2gf7Lgw0G4GrBIU4KvfeP4nZOj8d3Ay+d8+QxGrGmRMdQesOSr+39zcHIytbUyxqkHGVHfA8Wf8/23tTMEOiE7WxaoGGVPdASB87KnA/9VHxP9f+cqDVR4Z43XAmTd8/9edEIPjvTeFsKqD4fPveVHU77wqjFUdMsbrgIU7pODxCcLuXkb/b/7BrhaEm6cooahPyNTGqg4Zk+QAEF4DDFpsakEO8/A2QlFLNQc4uxn/dwP6HsTOq9LAqhYU5yB5R2cTsHqqO6CiVRXMtrE1/X/xIy+G2twKDbB8UZ36fydXE+o6wMnFBCV/z1gjg6Lu/AdecJ4HyS3fL/Hfzh7CpqoDbvziBgcviB+ViJq/p66UBYvbO5r8v/aD+7+VtRl1HQCyGMQvbVID80H44D1BuLrwWD2wWCEw+G//4/pvYUEjB6wH5m2YA9qmQ8p5kENgYqBougXMDTRzAMhwWFbzCzYAi3XOVgDzYWUETR0Awo0TEYXN3ltC/4Mj9cHs5slKYHmaO2Af0FKYAwpq1CFsC/P/h+5D0gTNHQDCoTGQRAfDMSk6cDm6OGDSUjkUB8zZJA2Xo4sDQLWkpSXEEnsHU5Rql6oOOPuW7/+GU2L/N58VxZDbfkkELLf7OmaVu/G0KE45dIzXATd+c4NrP1ADA5s8NTBeB8zeIA0OSlATi1aOwOuA7jmQQgaEQaUcNjWUYrwO2HhGFNy8BjWzr37nxqqGUjwIOiYD3TUb8M7pwHbP/zMAAO3Dw0Zu5GCKAAAAAElFTkSuQmCC" InformativeScreenshot="af1f8c65925a695798d9bbffcdaeba39.png" Selector="&lt;wnd app='sga.exe' cls='TfCrel' title='Emissão de Relatório' /&gt;" />
+                          </uix:NApplicationCard.TargetApp>
+                        </uix:NApplicationCard>
+                      </Sequence>
+                    </Sequence>
+                    <FlowStep.Next>
+                      <FlowStep x:Name="__ReferenceID3" sap2010:WorkflowViewState.IdRef="FlowStep_7">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <av:Point x:Key="ShapeLocation">480,566.5</av:Point>
+                            <av:Size x:Key="ShapeSize">110,70</av:Size>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Sequence sap2010:Annotation.AnnotationText="CONFIGURAÇÃO NA PARTE WRITEN CONFIG" DisplayName="Delay and Save" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                          <Sequence.Variables>
+                            <Variable x:TypeArguments="x:String" Name="CaminhoTemporario" />
+                          </Sequence.Variables>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsAnnotationDocked">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NCheckState DisplayName="Delay + Abrir Save - Matriz" EnableIfNotExists="False" sap:VirtualizedContainerService.HintSize="640,2863" sap2010:WorkflowViewState.IdRef="NCheckState_8" Timeout="10800" Version="V3">
+                            <uix:NCheckState.IfExists>
+                              <Sequence DisplayName="Destino aparece" sap:VirtualizedContainerService.HintSize="596,2623" sap2010:WorkflowViewState.IdRef="Sequence_30">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <Assign sap:VirtualizedContainerService.HintSize="562,114" sap2010:WorkflowViewState.IdRef="Assign_13">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:String">[CaminhoTemporario]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:String">C:\Program Files\Microsoft Office\root\Office16\excel.exe</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Pasta1 - Excel" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="562,2447" sap2010:WorkflowViewState.IdRef="NApplicationCard_4" OpenMode="Never" ScopeGuid="4034988f-aad2-4068-ab25-24af82eff9f0" Version="V2" WindowResize="Maximize">
+                                  <uix:NApplicationCard.Body>
+                                    <ActivityAction x:TypeArguments="x:Object">
+                                      <ActivityAction.Argument>
+                                        <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                      </ActivityAction.Argument>
+                                      <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="528,2091" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DisplayName="Keyboard Shortcuts" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="494,211" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_8" Shortcuts="[d(hk)][k(f12)][u(hk)]" Version="V3" />
+                                        <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="0.3" DelayBefore="0.3" DisplayName="Click 'Locais Anteriores'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="494,189" sap2010:WorkflowViewState.IdRef="NClick_11" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="4034988f-aad2-4068-ab25-24af82eff9f0" Version="V3">
+                                          <uix:NClick.Target>
+                                            <uix:TargetAnchorable CvType="ArrowButton" DesignTimeRectangle="1088, 37, 20, 22" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd cls='ToolbarWindow32' title='Barra de ferramentas da faixa de endereços' /&gt;&lt;ctrl name='Barra de ferramentas da faixa de endereços' role='tool bar' /&gt;&lt;ctrl name='Locais Anteriores' role='push button' /&gt;" FuzzySelectorArgument="&lt;wnd cls='ToolbarWindow32' title='Barra de ferramentas da faixa de endereços' /&gt;&lt;ctrl name='Barra de ferramentas da faixa de endereços' role='tool bar' /&gt;&lt;ctrl name='Locais Anteriores' role='push button' automationid='' check:text='Locais Anteriores' /&gt;" Guid="b8e21ab9-4751-4d4a-960b-a76325903b3a" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAABgAAAAaCAYAAACtv5zzAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACHSURBVEhL7ZHRCcAgDAU7uks4lDiBg/idclCpFUtUSOmHB0JM5B3qIcbYC1JKYrnMbkA4bMErW6DyL0GMUXLO1+6GHrMew4IQgjjnxHv/kFDTY8aZlmFBHVQkvV7L1BO1gVo4TH9yLdHCYVoARaKFw5IACNbCYVkwyhaofCegsFxmNygYC0RO6mV22N2wfWAAAAAASUVORK5CYII=" InformativeScreenshot="4fcb8c73df8ddb0ce7c04a1afaae04d9.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Salvar como' /&gt;" SearchSteps="Selector, FuzzySelector, Image, CV" Version="V2" Visibility="Interactive" />
+                                          </uix:NClick.Target>
+                                        </uix:NClick>
+                                        <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DelayAfter="0.3" DelayBefore="0.3" DisplayName="Type Into 'Z:\0 - Base de dados'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="494,250" sap2010:WorkflowViewState.IdRef="NTypeInto_9" ScopeIdentifier="4034988f-aad2-4068-ab25-24af82eff9f0" Text="[in_localWorkSheet]" Version="V3">
+                                          <uix:NTypeInto.Target>
+                                            <uix:TargetAnchorable CvTextArgument="Z:\0 - Base de dados" CvType="Text" DesignTimeRectangle="115, 37, 993, 22" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;wnd ctrlid='41477' /&gt;&lt;wnd ctrlid='41477' /&gt;" FuzzySelectorArgument="&lt;wnd ctrlid='41477' /&gt;&lt;wnd ctrlid='41477' /&gt;" Guid="b2ed7f4e-bb41-4349-90ed-76b16e282be4" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAA7kAAAATCAYAAABVyMrVAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALUSURBVHhe7dw9ThtBGIBhjpMzcCDOkBuk5RicgJJTIKVAokuDqKjoJp798zezs7Z3lygyeh7pk4Lx7KyhejPGNwkAAAC+CZELAADAtzFF7s3P3+ZKJv36MfzWAAAAiETuFY7IBQAAaBO5VzgiFwAAoG2K3Nunz+Fflec/IbD+pMf0ke5CcE3z8DEsSOnl6XX+/bOTr116fGg9719M3vsz3d+3vnfJbFm/fU+RCwAA0LZ8kttF6zxo755b8Rnjd2u8Vevu39PLUlB/+WwPzn62rN++p8gFAABoW4jcHGALJ6k5PovT3cPkIA6P5VPh9ae5dfTtDc81s3evLeu37ylyAQAA2pqR2711OYZsjti393Tbff2a7t/KOJtFbRW9l00VfdU18gnyZHo838vw2MEU5d0p8GjhNDg85+Xpvdx75/r2vZ5eU+4Z/4Nh/hpFLgAAQNs8crvYKiO2jNz+6xi1Xxe50dJblUMMN/eZx/L8VLnfawzJ/u+RxzV719fPi9c9tWcI2/g7aLxGkQsAANBWRW5/ajiPunoOURai96LILU4qWwEbg/AwdWzna06Gx4drFnsX+wxa9xKjPe69d33+euleT+5Z/kymv30e7ie+RpELAADQVkRud7pYhNjyFB9AVUXtLHovmioUh+A+ht4Yge23S2fz5y7MyuCczcXrw72u3LP+gK/4GkUuAABAW4jcOjLD5Iit4zeH2Ri2RaSduM7JqdZ11xy+jvvHx8P6Y1jn65w7je6fM0ZkH5DjNXeuX7zX83tOUVv8PI8zvkaRCwAA0DZFbvFhSVEO2Vbk1ieq+TmDKdZWTR96R+Haw6lu5+0jPY77hj2Lt0B3kRjUbzfOE9ae+xCodesX7vXkmsMUe7bXjK9R5AIAALTNP3hqzRwCbP3bks3eEbkAAABt+yLX/JcRuQAAAG0i9wpH5AIAALRNkQsAAADXTuQCAADwTaT0FxQ1AxKEfKQmAAAAAElFTkSuQmCC" InformativeScreenshot="3543a30bfcfb7dea7bda25d9803f5184.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Salvar como' /&gt;" SearchSteps="Selector, FuzzySelector, Image, CV" Version="V2" Visibility="Interactive" />
+                                          </uix:NTypeInto.Target>
+                                        </uix:NTypeInto>
+                                        <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DisplayName="Keyboard Shortcuts" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="494,211" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_9" Shortcuts="[d(hk)][k(enter)][u(hk)]" Version="V3" />
+                                        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="494,57" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+                                          <ui:CommentOut.Body>
+                                            <Sequence DisplayName="Atividades Ignoradas" sap:VirtualizedContainerService.HintSize="450,665" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                                              <sap:WorkflowViewStateService.ViewState>
+                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                </scg:Dictionary>
+                                              </sap:WorkflowViewStateService.ViewState>
+                                              <uix:NClick ActivateBefore="True" ClickType="Double" DelayAfter="0.3" DelayBefore="0.3" DisplayName="Click 'Erick (\\192.168.50.12)'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="388,158" sap2010:WorkflowViewState.IdRef="NClick_12" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="4034988f-aad2-4068-ab25-24af82eff9f0" Version="V3">
+                                                <uix:NClick.Target>
+                                                  <uix:TargetAnchorable CvTextArgument="Erick (\\192.168.!" CvType="Text" DesignTimeRectangle="59, 481, 140, 24" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;wnd aaname='Painel do Explorer' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Controlar Host' cls='NamespaceTreeControl' title='Controle da Árvore de Namespace' /&gt;&lt;wnd ctrlid='100' title='Modo de Exibição de Árvore' /&gt;&lt;ctrl idx='2' name='Erick (\\192.168.50.12) (Z:)' role='outline item' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorer' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Controlar Host' cls='NamespaceTreeControl' title='Controle da Árvore de Namespace' /&gt;&lt;wnd ctrlid='100' title='Modo de Exibição de Árvore' /&gt;&lt;ctrl automationid='' name='Erick (\\192.168.50.12) (Z:)' role='outline item' check:text='Erick (\\192.168.50.12) (Z:)' /&gt;" Guid="ccaeaeec-007e-46ff-a4a3-9caa34dab3c1" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAJAAAAAcCAYAAACONDYbAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALFSURBVHhe7ZdBcsMgDEV9Lp8mK5/Hp8llconssqQI+EYWnzSazrRJ4c1oplZAttEzdpcw+TXu9/uPAjwej/LX3zMF+kWYFJ4AU6BBYVJ4AkyBBoVJ4QkwBRoUJoUnwBRoUJgUngBToEFhUngCTIEGhUnhCTAFGhQmhSfAmwt0DduyhEXFdi0/aW57WJc17LdyTJFa343J3PY1LNsWx29xlkZq2JziusVrNL+nXL72VZ38utV70vkGVjNS56t76pxLI/cmMCk8AT5AoNea/j0v1hIZ1z3IMGmSFZbl4qSwr7FxVrokNo7V+WN+Pwb1rqtTMyLX0Aqi6/TvVeYKTApPgCmQQZ7QozkigLWF5Q7kHLXZp1oRe5wRUZ5d17lmOi6Cn1DiC1x0yc8dKJLzW1yMvL3bceXpLdt5Xkg9Rv6Wp9uusG0ma+6zhktdr0DnOS3md3lNpV2p3N8hjb6uXs28LgKTwhPgw76BsCg5X5shx1i8vEi8UTIm/843EbLwsWFNLZZLmPmn7xd+Xfx1pGE1q8Cn+emVmdequ0kWmBSeAB+9A9W8Ok6LaCRI5DErlQuYZiVirnllsJzQzpddJ8ufd8x67p7oFlMz7UDqDDh+8RUGmBSeAIMJFBsWt/n21QVMswqsGbxBfD6oc0Qedl8MU7MjUPN6tOMMTApPgP8nUPfJrmNO2/6JTmNFStsMlkvn6AgkDcUO0W0uu19bs73XVErXT4e4R1Zz2G+g3qKw4zon90qPyQuvFxy8/p8Sy8k5bLNxHTVfX2s1+s22NSNply1zlYinukde18zXIzApPAHeXKA/wHxLHMQnvBGL5T4EJoUnwBSIkJ5k+or5PzApPAGmQIPCpPAEmAINCpPCE2AKNChMCk+AKdCgMCk8AaZAg8Kk8ASYAg0Kk8ITYAo0KEwKT4Ap0KBYIS6XS5N7lgfvI1AIX51zMZDGoBkzAAAAAElFTkSuQmCC" InformativeScreenshot="c23548c8095c129b4a54c2d7121fb9d4.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Salvar como' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                                                </uix:NClick.Target>
+                                              </uix:NClick>
+                                              <uix:NClick ActivateBefore="True" ClickType="Double" DelayAfter="0.3" DelayBefore="0.3" DisplayName="Click '0 - Base de dados'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="388,158" sap2010:WorkflowViewState.IdRef="NClick_13" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="4034988f-aad2-4068-ab25-24af82eff9f0" Version="V3">
+                                                <uix:NClick.Target>
+                                                  <uix:TargetAnchorable CvTextArgument="0 - Base de dados" CvType="Text" DesignTimeRectangle="204, 128, 236, 22" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;wnd aaname='Painel do Explorer' cls='DirectUIHWND' /&gt;&lt;wnd ctrlid='1121' title='ShellView' /&gt;&lt;wnd aaname='Modo de Exibição de Itens' cls='DirectUIHWND' /&gt;&lt;ctrl name='Modo de Exibição de Itens' role='list' /&gt;&lt;ctrl automationid='0' /&gt;&lt;ctrl automationid='System.ItemNameDisplay' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorer' cls='DirectUIHWND' /&gt;&lt;wnd ctrlid='1121' title='ShellView' /&gt;&lt;wnd aaname='Modo de Exibição de Itens' cls='DirectUIHWND' /&gt;&lt;ctrl name='Modo de Exibição de Itens' role='list' /&gt;&lt;ctrl automationid='0' /&gt;&lt;ctrl automationid='System.ItemNameDisplay' role='editable text' check:text='0 - Base de dados' /&gt;" Guid="69b07c69-9dc4-4179-b104-6bae8dcbdb72" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAPAAAAAaCAYAAACJitF2AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHmSURBVHhe7diNbYMwEIZh5vJAzMM0LJNhXM7YcPingK1UOvV9pFQN4XxO5A+TTB6AWQQYMIwAA4YRYMAwAgwYRoABwwgwYBgBBgyrB3id/TRN4eGWTzz4xurnWJ8e8xpf+jrp7XzXtIOe+tGeQJ9KgGUxztvf9H/PwszqPot3x5jfNhqmnvrRnkCfMsCy+6rt8rO4jl04X9B/ucAJMP6PIsBFYLNAP5Mt6GyMdVa318fxj19c5ZY77N7peGMXV+e4Zbn2Hqyvz3XzuKf++tB4j0CnLwb4XKjN4OigV/uUF4LybmDvlUpl/tNRM1qv6bHueqpwhjDH17o+S6CtL8C3u1oWHL2IhYx51MfjccxL72wnC4/aXNyy7W2J6j1aH5425vprz+tnIrt4aBvnU15EgD5/9B14v3U8F3Fa4HJcn7f3k7CU5za8DFPhcb2a68ueR4Cjy3sEBpQBvizAPIhPZXVhzPhcLhBp8evjynnRkHHudqz9nBSGPRxpzMH65lzvex7hrARanO8R6FcGWKjbxr5dYl/EaYxzcQv1Q46b/Zx2tcutqlrwIQDp+PaoTUjV3v2g9K6+MVfxuGe9pv27APBcPcAATCDAgGEEGDCMAAOGEWDAMAIMGEaAAcMIMGAYAQbM8v4HEWay3/aswREAAAAASUVORK5CYII=" InformativeScreenshot="ce767827ed2ea67e9b451e66a5920cf9.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Salvar como' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                                                </uix:NClick.Target>
+                                              </uix:NClick>
+                                              <uix:NClick ActivateBefore="True" ClickType="Double" DelayAfter="0.3" DelayBefore="0.3" DisplayName="Click 'PPP14 - Lançamento'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="388,158" sap2010:WorkflowViewState.IdRef="NClick_14" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="4034988f-aad2-4068-ab25-24af82eff9f0" Version="V3">
+                                                <uix:NClick.Target>
+                                                  <uix:TargetAnchorable CvTextArgument="PPP14 - Lancamento Producao" CvType="Text" DesignTimeRectangle="204, 128, 236, 22" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;wnd aaname='Painel do Explorer' cls='DirectUIHWND' /&gt;&lt;wnd ctrlid='1121' title='ShellView' /&gt;&lt;wnd aaname='Modo de Exibição de Itens' cls='DirectUIHWND' /&gt;&lt;ctrl name='Modo de Exibição de Itens' role='list' /&gt;&lt;ctrl automationid='0' /&gt;&lt;ctrl automationid='System.ItemNameDisplay' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorer' cls='DirectUIHWND' /&gt;&lt;wnd ctrlid='1121' title='ShellView' /&gt;&lt;wnd aaname='Modo de Exibição de Itens' cls='DirectUIHWND' /&gt;&lt;ctrl name='Modo de Exibição de Itens' role='list' /&gt;&lt;ctrl automationid='0' /&gt;&lt;ctrl automationid='System.ItemNameDisplay' role='editable text' check:text='PPP14 - Lançamento Produção' /&gt;" Guid="68146320-3230-428e-9de9-91206117216f" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAPAAAAAaCAYAAACJitF2AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAL/SURBVHhe7Zy7ceMwEIZZkSJHLoO5UjXgDlSBHF4DSpW5BgdOLnYD1wWMxYPcXQIgCEr2wPdj5psjuMDitT+x9s14MCgoKN0WCBgFpeMy/PlrDACgT4aPf8YAAPoEAgagYyBgADoGAgagYyBgADomIeA3Mw6DGSaezcv7XlvgerLvT+aVvwvczs9meLqYW8JWhsZNjPVfU3EWTdxhr98v5mDnNF7t8/WCc9tJRsDzIUlhtdo+zcuTDaTjybZJCTgEHASsaF1b6Sz2sH+vb+eLO//XI31Y0h9zUM+qgGW91cbfLQ+NAmy0B3uAgBWta6s5ixZ+8173yc8LmFKq45v/984C9l/5AI3B258pnfe2w/mT9QvZQrC5VG/Nl00FKS2M7d2NF+rCd0gfvS3uQ24+9D62tcQxhY95fhK9J7zun8cjzTHMoeST2Q72I6v9pMcgtuyjpWpdQPNNKXSE2nAB0yGHPnSAD7uBeRt6ZsEjfi73QScFrUn4ivN2vlh/4VvN09qEUJPzUX1C2ym4XdCn1i77Lc+Jr7HkU9r8h4nb9NxivW0f19cFNBW/xOKCa7XxNvN7CojpkHMCdoe55jNz2EFQHh4svD2ru7FSY1i2+tJ1sY6AE23Jh7Il5kc32vK2on58LN5ng0+yiTMpzI3Xt+5j9bqApiKFvoctQm3iQdEzD7LA5ls4M64ICnbTL9qzei7wWnzpejaoSz6UrTrQtc+CreSTbPcUsHivsq+qdQHNDwpYsQiWWjLj0pc++nMBEtvo9ryeSf2afOk6PafSyrU+2sYCOxH4Sx9rtpJPaZMptN+rqZ+7WaVt2z7WrAtofomA5S3uA8cHkb/VT2bcdGvOvnxQ7fHF6i4wZ9/rKbS/iea22gfvx9E+V2wlnyzllb/Ekjb/X4S8L40Tfa7to6VqXUCTEDCIwbS8LcEmsI8PBwLOYm+QeOuBHWAfHwkEnCCmrdPPZKAJ7OPjgYAB6BgIGICOgYAB6Bj8UTsAOgZ/VhYFpeMCAaOgdFuM+QIJSKa0fQy9hAAAAABJRU5ErkJggg==" InformativeScreenshot="e0e1b17f0bab728e8806668e504cfb73.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Salvar como' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                                                </uix:NClick.Target>
+                                              </uix:NClick>
+                                            </Sequence>
+                                          </ui:CommentOut.Body>
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </ui:CommentOut>
+                                        <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Pasta1'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="494,250" sap2010:WorkflowViewState.IdRef="NTypeInto_10" ScopeIdentifier="4034988f-aad2-4068-ab25-24af82eff9f0" Text="[varAnoMesAnterior]" Version="V3">
+                                          <uix:NTypeInto.Target>
+                                            <uix:TargetAnchorable CvElementArea="132, 527, 1218, 25" CvTextArea="138, 532, 34, 12" CvTextArgument="Pasta1" CvType="InputBox" DesignTimeRectangle="136, 531, 1194, 17" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;wnd aaname='Painel do Explorer' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome do arquivo:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorer' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome do arquivo:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" Guid="80d5a7dd-6dc0-465b-887e-5e0a5f05a661" ImageBase64="iVBORw0KGgoAAAANSUhEUgAABK4AAAAVCAYAAABv2KbaAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGJSURBVHhe7dzRbYMwFEBRz+WBPA/TsAzDuBgwCQQaaFXVUs6R8kGw4f/qmZABAAAAoEHCFQAAAABNEq4AAAAAaJJwBQAAAECThCsAAAAAmnQSrvqcQshh/cXcDcutv9Sn8V1pfDsAAAAAn+6bcPWIVUMXc4hdvt+uts85N+QuhhxSGtcLVwAAAABcDFfXA9Te3X1lvXAFAAAAwA/DVZ+ejhGmmpmWqanl/9SXPa/rjvdWwhUAAAAAs18eFXxaV75PdRiiziauju4JVwAAAADMLn6cfReTpo+o13tLfBq6HMfruClRB3HqaO9KuAIAAABgdvGo4JMpUNW4VI4HbtdN01mhHBUsV7vnvNkrXAEAAABQ3Q9XZWKqHhucQtTruhKv5smr3XPe7hWuAAAAAJjdD1fTpNRy1C+mnOrU1OYI4CM+rR9jn0awTvauhCsAAAAAZifhCgAAAAD+l3AFAAAAQJOEKwAAAACaJFwBAAAA0CThCgAAAIAmCVcAAAAANEm4AgAAAKBBOX8BXJunjOkBgrIAAAAASUVORK5CYII=" InformativeScreenshot="4f83757b0562400f616661d710272d1b.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Salvar como' /&gt;" SearchSteps="Selector, FuzzySelector, Image, CV" Version="V2" Visibility="Interactive" />
+                                          </uix:NTypeInto.Target>
+                                        </uix:NTypeInto>
+                                        <uix:NClick ActivateBefore="True" ClickType="Single" CursorMotionType="Smooth" DelayAfter="0.3" DelayBefore="0.3" DisplayName="Click 'unchecked'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="494,189" sap2010:WorkflowViewState.IdRef="NClick_15" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="4034988f-aad2-4068-ab25-24af82eff9f0" Version="V3">
+                                          <uix:NClick.Target>
+                                            <uix:TargetAnchorable CvElementArea="1150, 657, 88, 26" CvTextArea="1177, 663, 33, 12" CvTextArgument="Salvar" CvType="Button" DesignTimeRectangle="1150, 657, 88, 26" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd ctrlid='1' title='&amp;amp;Salvar' /&gt;" FuzzySelectorArgument="&lt;wnd ctrlid='1' title='&amp;amp;Salvar' check:text='unchecked' /&gt;" Guid="02acb675-1ed3-48cd-b58a-7dcd54202f15" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAFwAAAAeCAYAAAChf3k/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFdSURBVGhD7ZbBkcMgDADpiW6oJD9aoRWquLc7cAc6wMBJsXLnGdsa5aLHjpGR8lgLEbeuKxhymHBhTLgwRLh7fBk3QByTgEk2zkMck6AnLMtiXIAJF8aEC2PChTHhwugTngI45zoBEpczSRCch5i5PZ3oEp4jeCy5xDGh/R0m/By1u32EzO2xmPCTVIEOfMy7vRTGmCmE1N8P4RmidxDwaUAf77faEPyB0XUdyoRXNnlVDhE4wV2N1lXwlLlJ3tc/1/If904UCu+0eY6kkcuUEd7Wo1PLGo+mP2vl0Cu8kGM57rVryWVaTwAvrebXjh3P9jsHa6XQJTyVfyVTwDZamjh8mTaBL6TVPR9Kd6OZfLRWCF3Cm4Rx9AtzJv/MddeEvpLW89AsP14rgzLh/x9VwmdnP8HlviuqhH8CJlwYEy6MCRfmsHDjWohjEjDJxnmIYxwY92PChTHhoqzwDYI7meHjJaHSAAAAAElFTkSuQmCC" InformativeScreenshot="5a2d22fd463d9dd1794a68b90384f20a.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Salvar como' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                                          </uix:NClick.Target>
+                                        </uix:NClick>
+                                        <uix:NCheckState DisplayName="Check App State 'Confirmar Salvar como'" EnableIfNotExists="False" sap:VirtualizedContainerService.HintSize="494,492" sap2010:WorkflowViewState.IdRef="NCheckState_7" ScopeIdentifier="4034988f-aad2-4068-ab25-24af82eff9f0" Version="V3">
+                                          <uix:NCheckState.IfExists>
+                                            <Sequence DisplayName="Destino aparece" sap:VirtualizedContainerService.HintSize="450,273" sap2010:WorkflowViewState.IdRef="Sequence_27">
+                                              <sap:WorkflowViewStateService.ViewState>
+                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                </scg:Dictionary>
+                                              </sap:WorkflowViewStateService.ViewState>
+                                              <uix:NClick ActivateBefore="True" ClickType="Single" CursorMotionType="Smooth" DelayAfter="0.3" DelayBefore="0.3" DisplayName="Click '&amp;Sim'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="388,158" sap2010:WorkflowViewState.IdRef="NClick_16" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="4034988f-aad2-4068-ab25-24af82eff9f0" Version="V3">
+                                                <uix:NClick.Target>
+                                                  <uix:TargetAnchorable CvElementArea="206, 100, 68, 23" CvTextArea="229, 105, 22, 12" CvTextArgument="Sim" CvType="Button" DesignTimeRectangle="206, 100, 68, 23" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd aaname='Confirmar Salvar como' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Sim' cls='Button' title='&amp;amp;Sim' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Confirmar Salvar como' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Sim' cls='Button' title='&amp;amp;Sim' check:text='&amp;amp;Sim' /&gt;" Guid="37005b3f-3bc9-4cd6-b618-f94eddcab137" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAEgAAAAbCAYAAADf98keAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAD0SURBVFhH7ZTLEYMwDAXdk7txM2rFDVCES3EH7kDxHwIEXciITN5hZ2wZDtrRk0kpMfgMBAlAkMCboGVZQGbr5CAoxvjXQJAABAlAkAAECegK8o6NMR3HvtQCsTWWKey+VUJPUBXRpfQ7+c37Q9ATVKbHEoeztwehJyh6djlalsJJfUSsn32ZthZFl6cskJ3RPP5/L4qCCoHJro232l5Qfh+T1nfWlFLvm5h+AWVBnbqPhqSTCZoLW7rfzzMEZWpsnM9nCGrkvbI21qLWogNBndJc2z+VOj2jDkE/AwQJQJAABAlAkIAoCFwIAkcgSACCLkn8AhHzEUULOhLBAAAAAElFTkSuQmCC" InformativeScreenshot="1d4b5ed3448f428538aeec65ff2c6014.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Confirmar Salvar como' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                                                </uix:NClick.Target>
+                                              </uix:NClick>
+                                            </Sequence>
+                                          </uix:NCheckState.IfExists>
+                                          <uix:NCheckState.IfNotExists>
+                                            <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="450,106" sap2010:WorkflowViewState.IdRef="Sequence_28">
+                                              <sap:WorkflowViewStateService.ViewState>
+                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                </scg:Dictionary>
+                                              </sap:WorkflowViewStateService.ViewState>
+                                            </Sequence>
+                                          </uix:NCheckState.IfNotExists>
+                                          <uix:NCheckState.Target>
+                                            <uix:TargetAnchorable DesignTimeRectangle="8, 31, 350, 101" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;wnd aaname='Confirmar Salvar como' cls='DirectUIHWND' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Confirmar Salvar como' cls='DirectUIHWND' check:text='Confirmar Salvar como' /&gt;" Guid="f30d49fb-4a19-4cfc-acc5-7e1afa215302" ImageBase64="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" InformativeScreenshot="af6f0bb7a6a86be39776549c5b2acf01.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Confirmar Salvar como' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                                          </uix:NCheckState.Target>
+                                        </uix:NCheckState>
+                                        <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DelayAfter="1" DelayBefore="1" DelayBetweenShortcuts="0.2" DisplayName="Keyboard Shortcuts" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="494,180" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_10" Shortcuts="[d(hk)][d(alt)][k(f4)][u(alt)][u(hk)]" Version="V3" />
+                                      </Sequence>
+                                    </ActivityAction>
+                                  </uix:NApplicationCard.Body>
+                                  <uix:NApplicationCard.TargetApp>
+                                    <uix:TargetApp Area="429, 295, 984, 561" FilePath="[CaminhoTemporario]" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGvSURBVFhH7Zc9SEJRGIZdo9B+pRoShwhChIoQhCBbgsgpGgJpKyKIaAmClqDBoSmyLQikrbaCppaksdvUGDQ1FjQ0fvlezpGjfefcn86FkF548Hr4vvO+nh/U2L+8lK6uO3XIL1O1gyA4wkYvzsQEY2JE2OjFmZjgTEwIG704ExOciQlhoxdnYoIzMSFs9Bo5LpEXqcpq+ADd+wWnDoWhZ3eWBjYKbojfBGAn90vH/CjFt/ON9zKIX/5WgNRhke5fnlz2bk4a4zOVtcY4ntUe6ytw+nBJ0MfXpxsIYzCG8Npabz0ATGEOle/OafFsx32GskcrTbUgkjOweVV2DRFEfnqE4WojO4TSGHp9f2NrQGQBrp9rwp7fe0l8OkXJpQkaLOVcuBoTbAC579gCeR6wLVyt9QA4hFhyCPsOIPVWqFgPwF1DGeji8bapFlgNoF45dcnlrYBQo/ZEcgaC0BYBQn8dJ7byPwIERfzs0KtzfIh0dGWGKZFLRxugd26MvEguT7KT+0HY6NW3kCET/cUsO7FfhI1eXJNNhI1eXJNNhI1e9SKntcki3n/N2lyx2De7iUsgzKBEqQAAAABJRU5ErkJggg==" InformativeScreenshot="51ad06710db8804a88e806514a92020b.png" Selector="&lt;wnd app='excel.exe' cls='XLMAIN' title='Pasta* - Excel' /&gt;" />
+                                  </uix:NApplicationCard.TargetApp>
+                                </uix:NApplicationCard>
+                              </Sequence>
+                            </uix:NCheckState.IfExists>
+                            <uix:NCheckState.IfNotExists>
+                              <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="450,106" sap2010:WorkflowViewState.IdRef="Sequence_31">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </Sequence>
+                            </uix:NCheckState.IfNotExists>
+                            <uix:NCheckState.Target>
+                              <uix:TargetAnchorable CvType="Button" DesignTimeRectangle="791, 0, 161, 40" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;uia cls='MSTaskListWClass' name='Aplicativos em execução' /&gt;&lt;uia automationid='Microsoft.Office.EXCEL.EXE.15' name='Pasta* - Excel - * executando o windows' role='botão' /&gt;" FuzzySelectorArgument="&lt;uia cls='MSTaskListWClass' name='Aplicativos em execução' /&gt;&lt;uia automationid='Microsoft.Office.EXCEL.EXE.15' name='Pasta1 - Excel - 1 executando o windows' role='botão' check:fulltext='Pasta1 - Excel - 1 executando o windows' /&gt;" Guid="35d96311-08e9-4b54-b087-4305bf7b2864" ImageBase64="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" InformativeScreenshot="eba6ff3a9a88a54f6ea81872efe8001e.png" ScopeSelectorArgument="&lt;wnd app='explorer.exe' cls='Shell_TrayWnd' idx='*' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                            </uix:NCheckState.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NCheckState>
+                        </Sequence>
+                      </FlowStep>
+                    </FlowStep.Next>
+                  </FlowStep>
+                </FlowStep.Next>
+              </FlowStep>
+            </FlowStep.Next>
+          </FlowStep>
+        </FlowStep.Next>
+      </FlowStep>
+      <x:Reference>__ReferenceID0</x:Reference>
+      <x:Reference>__ReferenceID1</x:Reference>
+      <FlowStep x:Name="__ReferenceID5" sap2010:WorkflowViewState.IdRef="FlowStep_6">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <av:Point x:Key="ShapeLocation">120,138.5</av:Point>
+            <av:Size x:Key="ShapeSize">110,70</av:Size>
+            <av:PointCollection x:Key="ConnectorLocation">175,208.5 175,322.5</av:PointCollection>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <Sequence DisplayName="Inicio Mes ate Hoje" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="s:DateTime" Name="__InicioMesAtual" />
+            <Variable x:TypeArguments="s:DateTime" Name="__FinalMesAtual" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:Comment DisplayName="Comentário" sap:VirtualizedContainerService.HintSize="1042,57" sap2010:WorkflowViewState.IdRef="Comment_9" Text="// 1º Pegar inicio do Mes Atual e Hoje" />
+          <Parallel sap:VirtualizedContainerService.HintSize="1042,53" sap2010:WorkflowViewState.IdRef="Parallel_5">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Assign sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="Assign_2">
+              <Assign.To>
+                <OutArgument x:TypeArguments="s:DateTime">[__InicioMesAtual]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="s:DateTime" xml:space="preserve">[new  datetime(__Hoje.year,__Hoje.month,1)]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="Assign_3">
+              <Assign.To>
+                <OutArgument x:TypeArguments="s:DateTime">[__FinalMesAtual]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="s:DateTime" xml:space="preserve">[new  datetime(__Hoje.year,__Hoje.month,__Hoje.day)]</InArgument>
+              </Assign.Value>
+            </Assign>
+          </Parallel>
+          <ui:Comment DisplayName="Comentário" sap:VirtualizedContainerService.HintSize="1042,76" sap2010:WorkflowViewState.IdRef="Comment_10" Text="// 2º Formatar datas para String &quot;dd/mm/aaaa&quot;" />
+          <Parallel sap:VirtualizedContainerService.HintSize="1042,130" sap2010:WorkflowViewState.IdRef="Parallel_6">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Assign sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="Assign_4">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[varStartDateAtual]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[__InicioMesAtual.tostring("dd-MM-yyyy")]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="Assign_5">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[varEndDateAtual]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[__FinalMesAtual.tostring("dd-MM-yyyy")]</InArgument>
+              </Assign.Value>
+            </Assign>
+          </Parallel>
+          <ui:Comment DisplayName="Comentário" sap:VirtualizedContainerService.HintSize="1042,76" sap2010:WorkflowViewState.IdRef="Comment_8" Text="// 3º Fixar Variavel com o nome para o arquivo" />
+          <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="1042,132" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+            <ui:MultipleAssign.AssignOperations>
+              <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
+                  <ui:AssignOperation.To>
+                    <OutArgument x:TypeArguments="x:String">[varAnoMesAtual]</OutArgument>
+                  </ui:AssignOperation.To>
+                  <ui:AssignOperation.Value>
+                    <InArgument x:TypeArguments="x:String">[__InicioMesAtual.tostring("yyyy.MM")]</InArgument>
+                  </ui:AssignOperation.Value>
+                </ui:AssignOperation>
+                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_9">
+                  <ui:AssignOperation.To>
+                    <OutArgument x:TypeArguments="x:String">[Out_PeriodoMesAtual]</OutArgument>
+                  </ui:AssignOperation.To>
+                  <ui:AssignOperation.Value>
+                    <InArgument x:TypeArguments="x:String">[varStartDateAtual +" à " + varEndDateAtual]</InArgument>
+                  </ui:AssignOperation.Value>
+                </ui:AssignOperation>
+              </scg:List>
+            </ui:MultipleAssign.AssignOperations>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:MultipleAssign>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1042,143" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Warn]" Message="[varStartDateAtual +&quot; à &quot; + varEndDateAtual]" />
+        </Sequence>
+        <FlowStep.Next>
+          <x:Reference>__ReferenceID2</x:Reference>
+        </FlowStep.Next>
+      </FlowStep>
+      <x:Reference>__ReferenceID3</x:Reference>
+      <x:Reference>__ReferenceID4</x:Reference>
+    </Flowchart>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Relatórios Personalizados" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="1022,862" sap2010:WorkflowViewState.IdRef="NApplicationCard_11" OpenMode="Never" ScopeGuid="992eb2b6-9044-4014-87d1-e6554bc8629a" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="988,548" sap2010:WorkflowViewState.IdRef="Sequence_54">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NCheckState DisplayName="Check App State 'Relatórios Personalizad…'" sap:VirtualizedContainerService.HintSize="954,486" sap2010:WorkflowViewState.IdRef="NCheckState_14" ScopeIdentifier="992eb2b6-9044-4014-87d1-e6554bc8629a" Version="V3">
+              <uix:NCheckState.IfExists>
+                <Sequence DisplayName="Tab" sap:VirtualizedContainerService.HintSize="450,244" sap2010:WorkflowViewState.IdRef="Sequence_52">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Cancela'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,182" sap2010:WorkflowViewState.IdRef="NClick_39" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="992eb2b6-9044-4014-87d1-e6554bc8629a" Version="V4">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable CVScreenId="f4e7b2c5-1b8e-4747-b890-11a12f003ac7" DesignTimeRectangle="509, 60, 88, 25" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd cls='TBitBtn' title='Cancela     ' /&gt;" Guid="25ac542d-b108-462b-9f6a-af94244f4fad" InformativeScreenshot="4f325595ba5c86c7679d251e6d93e25f.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfRpes1' title='Relatório de Pesagens' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                </Sequence>
+              </uix:NCheckState.IfExists>
+              <uix:NCheckState.IfNotExists>
+                <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="450,172" sap2010:WorkflowViewState.IdRef="Sequence_53">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="416,110" sap2010:WorkflowViewState.IdRef="MessageBox_7" Text="[&quot;Nao fechou para proxima filial&quot;]" />
+                </Sequence>
+              </uix:NCheckState.IfNotExists>
+              <uix:NCheckState.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="3, 26, 597, 437" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;ctrl name='Relatório de Pesagens' role='client' /&gt;" Guid="43f4819c-27b3-48b2-832f-5e17442a9219" InformativeScreenshot="3cfa3525bac4bbb25177374f9bd51e12.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfRpes1' title='Relatório de Pesagens' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+              </uix:NCheckState.Target>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NCheckState>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="96, 86, 603, 466" FilePath="[in_pathusersga]" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJ3SURBVFhHY/j//z/DjV/sunf+cW0G4i93/nP9pykG2QG0C2QnyG6G67/YdYACn7EqpiUG2gmymwHI2IJVAT0w0G6QA2gf7Lgw0G4GrBIU4KvfeP4nZOj8d3Ay+d8+QxGrGmRMdQesOSr+39zcHIytbUyxqkHGVHfA8Wf8/23tTMEOiE7WxaoGGVPdASB87KnA/9VHxP9f+cqDVR4Z43XAmTd8/9edEIPjvTeFsKqD4fPveVHU77wqjFUdMsbrgIU7pODxCcLuXkb/b/7BrhaEm6cooahPyNTGqg4Zk+QAEF4DDFpsakEO8/A2QlFLNQc4uxn/dwP6HsTOq9LAqhYU5yB5R2cTsHqqO6CiVRXMtrE1/X/xIy+G2twKDbB8UZ36fydXE+o6wMnFBCV/z1gjg6Lu/AdecJ4HyS3fL/Hfzh7CpqoDbvziBgcviB+ViJq/p66UBYvbO5r8v/aD+7+VtRl1HQCyGMQvbVID80H44D1BuLrwWD2wWCEw+G//4/pvYUEjB6wH5m2YA9qmQ8p5kENgYqBougXMDTRzAMhwWFbzCzYAi3XOVgDzYWUETR0Awo0TEYXN3ltC/4Mj9cHs5slKYHmaO2Af0FKYAwpq1CFsC/P/h+5D0gTNHQDCoTGQRAfDMSk6cDm6OGDSUjkUB8zZJA2Xo4sDQLWkpSXEEnsHU5Rql6oOOPuW7/+GU2L/N58VxZDbfkkELLf7OmaVu/G0KE45dIzXATd+c4NrP1ADA5s8NTBeB8zeIA0OSlATi1aOwOuA7jmQQgaEQaUcNjWUYrwO2HhGFNy8BjWzr37nxqqGUjwIOiYD3TUb8M7pwHbP/zMAAO3Dw0Zu5GCKAAAAAElFTkSuQmCC" InformativeScreenshot="30968c00381f66c3bb2ec86aaa012bf1.png" Selector="&lt;wnd app='sga.exe' cls='TfRpes1' title='Relatório de Pesagens' /&gt;" />
+      </uix:NApplicationCard.TargetApp>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>
